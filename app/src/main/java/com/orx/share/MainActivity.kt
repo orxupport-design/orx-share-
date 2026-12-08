@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
                 val scope = rememberCoroutineScope()
 
                 var tab by remember { mutableIntStateOf(0) } // 0 = files, 1 = apps
-                var pickedUris by remember { mutableStateOf<List<Uri>>(emptyList()) }
+                var pickedFiles by remember { mutableStateOf<List<PickedFile>>(emptyList()) }
                 var pickedApps by remember { mutableStateOf<Set<String>>(emptySet()) }
                 var pendingOutbox by remember { mutableStateOf<List<NearbyManager.SendItem>>(emptyList()) }
                 var storage by remember { mutableStateOf(StorageInfo.read()) }
@@ -59,7 +59,17 @@ class MainActivity : ComponentActivity() {
 
                 val pickFiles = rememberLauncherForActivityResult(
                     ActivityResultContracts.GetMultipleContents()
-                ) { uris -> pickedUris = uris }
+                ) { uris ->
+                    if (uris.isNotEmpty()) {
+                        scope.launch {
+                            val added = withContext(Dispatchers.IO) {
+                                uris.map { PickedFiles.describe(applicationContext, it) }
+                            }
+                            // Choosing again ADDS to the selection, and never lists the same file twice.
+                            pickedFiles = (pickedFiles + added).distinctBy { it.uri }
+                        }
+                    }
+                }
 
                 // Lets the user check an APK that is already on this phone (downloaded, or from a chat) before installing.
                 val pickApk = rememberLauncherForActivityResult(
@@ -105,7 +115,7 @@ class MainActivity : ComponentActivity() {
                 /** What the user chose to send on the current tab. */
                 fun buildOutbox(): List<NearbyManager.SendItem> =
                     if (tab == 0) {
-                        pickedUris.map { NearbyManager.SendItem(it) }
+                        pickedFiles.map { NearbyManager.SendItem(it.uri, it.name) }
                     } else {
                         // "<package>@<time>__<file>.apk": the receiver groups the base + split APKs by this prefix.
                         val stamp = System.currentTimeMillis() / 1000
@@ -160,15 +170,16 @@ class MainActivity : ComponentActivity() {
                     storage = storage,
                     tab = tab,
                     onTab = { tab = it },
-                    selectedCount = if (tab == 0) pickedUris.size else pickedApps.size,
+                    selectedCount = if (tab == 0) pickedFiles.size else pickedApps.size,
                     onPickFiles = { pickFiles.launch("*/*") },
+                    pickedFiles = pickedFiles,
+                    onRemoveFile = { f -> pickedFiles = pickedFiles - f },
+                    onClearFiles = { pickedFiles = emptyList() },
                     onScanFile = { pickApk.launch("*/*") },
                     apps = apps,
                     appsLoading = appsLoading,
                     selectedApps = pickedApps,
-                    onToggleApp = { pkg ->
-                        pickedApps = if (pkg in pickedApps) pickedApps - pkg else pickedApps + pkg
-                    },
+                    onApplyApps = { pickedApps = it },
                     vtKey = vtKey,
                     onSaveVtKey = { key ->
                         Prefs.setVtKey(applicationContext, key)

@@ -18,7 +18,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AttachFile
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Settings
@@ -28,6 +30,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -49,14 +52,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.orx.share.ApkGroup
 import com.orx.share.InstalledApp
 import com.orx.share.NearbyManager
+import com.orx.share.PickedFile
 import com.orx.share.R
 import com.orx.share.ScanReport
 import com.orx.share.StorageInfo
+
+private const val MAX_SHOWN_FILES = 20
 
 @Composable
 fun HomeScreen(
@@ -66,11 +73,14 @@ fun HomeScreen(
     onTab: (Int) -> Unit,
     selectedCount: Int,
     onPickFiles: () -> Unit,
+    pickedFiles: List<PickedFile>,
+    onRemoveFile: (PickedFile) -> Unit,
+    onClearFiles: () -> Unit,
     onScanFile: () -> Unit,
     apps: List<InstalledApp>,
     appsLoading: Boolean,
     selectedApps: Set<String>,
-    onToggleApp: (String) -> Unit,
+    onApplyApps: (Set<String>) -> Unit,
     vtKey: String,
     onSaveVtKey: (String) -> Unit,
     receivedApps: List<ApkGroup>,
@@ -87,6 +97,7 @@ fun HomeScreen(
     val idle = state.phase == NearbyManager.Phase.IDLE
     val gradient = Brush.linearGradient(listOf(OrxCyan, OrxViolet))
     var showVt by remember { mutableStateOf(false) }
+    var showPicker by remember { mutableStateOf(false) }
 
     Box(
         Modifier
@@ -136,28 +147,118 @@ fun HomeScreen(
                     Icon(Icons.Rounded.AttachFile, null)
                     Spacer(Modifier.size(8.dp))
                     Text(
-                        if (selectedCount > 0) stringResource(R.string.files_selected, selectedCount)
-                        else stringResource(R.string.btn_pick_files)
+                        stringResource(
+                            if (pickedFiles.isEmpty()) R.string.btn_pick_files else R.string.btn_pick_more
+                        )
                     )
                 }
+                if (pickedFiles.isNotEmpty()) {
+                    val ctx = LocalContext.current
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            stringResource(
+                                R.string.files_summary,
+                                pickedFiles.size,
+                                Formatter.formatFileSize(ctx, pickedFiles.sumOf { it.size }),
+                            ),
+                            color = OrxMuted,
+                            fontSize = 12.sp,
+                        )
+                        TextButton(onClick = onClearFiles, enabled = idle) {
+                            Text(stringResource(R.string.btn_clear_all), fontSize = 12.sp, color = OrxMuted)
+                        }
+                    }
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(OrxSurface)
+                    ) {
+                        pickedFiles.take(MAX_SHOWN_FILES).forEach { f ->
+                            key(f.uri) {
+                                Row(
+                                    Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+                                        Text(f.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 14.sp)
+                                        if (f.size > 0) {
+                                            Text(
+                                                Formatter.formatFileSize(ctx, f.size),
+                                                color = OrxMuted,
+                                                fontSize = 11.sp,
+                                            )
+                                        }
+                                    }
+                                    IconButton(onClick = { onRemoveFile(f) }, enabled = idle) {
+                                        Icon(
+                                            Icons.Rounded.Close,
+                                            contentDescription = stringResource(R.string.btn_remove),
+                                            tint = OrxMuted,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if (pickedFiles.size > MAX_SHOWN_FILES) {
+                            Text(
+                                stringResource(R.string.files_more, pickedFiles.size - MAX_SHOWN_FILES),
+                                color = OrxMuted,
+                                fontSize = 12.sp,
+                                modifier = Modifier.padding(16.dp),
+                            )
+                        }
+                    }
+                }
             } else {
-                AppPicker(
-                    apps = apps,
-                    loading = appsLoading,
-                    selected = selectedApps,
+                OutlinedButton(
+                    onClick = { showPicker = true },
                     enabled = idle,
-                    onToggle = onToggleApp,
-                )
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                ) {
+                    Icon(Icons.Rounded.Apps, null)
+                    Spacer(Modifier.size(8.dp))
+                    Text(stringResource(R.string.btn_choose_apps))
+                }
+                val chosenApps = apps.filter { it.packageName in selectedApps }
+                if (chosenApps.isNotEmpty()) {
+                    val ctx = LocalContext.current
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(OrxSurface)
+                            .clickable(enabled = idle) { showPicker = true }
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            chosenApps.take(6).forEach { AppIcon(it.packageName, Modifier.size(34.dp)) }
+                        }
+                        Text(
+                            stringResource(
+                                R.string.selected_summary,
+                                chosenApps.size,
+                                Formatter.formatFileSize(ctx, chosenApps.sumOf { it.size }),
+                            ),
+                            color = OrxMuted,
+                            fontSize = 12.sp,
+                        )
+                    }
+                }
                 Row(
                     Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        if (selectedCount > 0) stringResource(R.string.apps_selected, selectedCount) else "",
-                        color = OrxMuted,
-                        fontSize = 12.sp,
-                    )
                     TextButton(onClick = { showVt = true }) {
                         Icon(Icons.Rounded.Settings, null, Modifier.size(16.dp))
                         Spacer(Modifier.size(4.dp))
@@ -243,7 +344,10 @@ fun HomeScreen(
                     ) {
                         Icon(Icons.Rounded.PhoneAndroid, null, tint = OrxCyan)
                         Spacer(Modifier.size(12.dp))
-                        Text(peer.name, fontWeight = FontWeight.Medium)
+                        Column(Modifier.weight(1f)) {
+                            Text(peer.name, fontWeight = FontWeight.Medium)
+                            Text(stringResource(R.string.tap_to_connect), color = OrxMuted, fontSize = 12.sp)
+                        }
                     }
                 }
             }
@@ -279,6 +383,19 @@ fun HomeScreen(
                 }
             }
         }
+    }
+
+    if (showPicker) {
+        AppPickerDialog(
+            apps = apps,
+            loading = appsLoading,
+            initial = selectedApps,
+            onApply = {
+                onApplyApps(it)
+                showPicker = false
+            },
+            onDismiss = { showPicker = false },
+        )
     }
 
     if (showVt) {
