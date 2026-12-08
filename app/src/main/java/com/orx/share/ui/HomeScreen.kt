@@ -1,5 +1,6 @@
 package com.orx.share.ui
 
+import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -56,6 +57,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.orx.share.ApkGroup
+import com.orx.share.HistoryEntry
 import com.orx.share.InstalledApp
 import com.orx.share.NearbyManager
 import com.orx.share.PickedFile
@@ -93,6 +95,8 @@ fun HomeScreen(
     onConnect: (NearbyManager.Peer) -> Unit,
     onAccept: () -> Unit,
     onReject: () -> Unit,
+    history: List<HistoryEntry>,
+    onClearHistory: () -> Unit,
 ) {
     val idle = state.phase == NearbyManager.Phase.IDLE
     val gradient = Brush.linearGradient(listOf(OrxCyan, OrxViolet))
@@ -382,6 +386,53 @@ fun HomeScreen(
                     }
                 }
             }
+
+            if (history.isNotEmpty()) {
+                val ctx = LocalContext.current
+                Spacer(Modifier.height(20.dp))
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.history_title), color = OrxMuted)
+                    TextButton(onClick = onClearHistory) {
+                        Text(stringResource(R.string.history_clear), fontSize = 12.sp, color = OrxMuted)
+                    }
+                }
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(OrxSurface)
+                ) {
+                    history.take(10).forEach { h ->
+                        Row(
+                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                if (h.sent) Icons.Rounded.Upload else Icons.Rounded.Download,
+                                contentDescription = stringResource(
+                                    if (h.sent) R.string.history_sent else R.string.history_received
+                                ),
+                                tint = if (h.sent) OrxViolet else OrxCyan,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Spacer(Modifier.size(12.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(h.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 14.sp)
+                                Text(
+                                    Formatter.formatFileSize(ctx, h.size) + "  •  " +
+                                        DateUtils.getRelativeTimeSpanString(h.time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS),
+                                    color = OrxMuted,
+                                    fontSize = 11.sp,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -526,6 +577,20 @@ private fun StatusBlock(state: NearbyManager.UiState) {
         state.error?.let {
             Spacer(Modifier.height(6.dp))
             Text(it, color = OrxMuted, fontSize = 12.sp, textAlign = TextAlign.Center)
+        }
+        if (state.transferring && state.speedBps > 0) {
+            val ctx = LocalContext.current
+            Spacer(Modifier.height(6.dp))
+            val speed = Formatter.formatFileSize(ctx, state.speedBps)
+            Text(
+                if (state.etaSec >= 0) {
+                    stringResource(R.string.status_speed_eta, speed, DateUtils.formatElapsedTime(state.etaSec))
+                } else {
+                    stringResource(R.string.status_speed, speed)
+                },
+                color = OrxMuted,
+                fontSize = 12.sp,
+            )
         }
         if (state.transferring) {
             Spacer(Modifier.height(10.dp))

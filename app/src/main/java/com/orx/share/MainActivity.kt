@@ -1,6 +1,7 @@
 package com.orx.share
 
 import android.Manifest
+import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -28,9 +29,13 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var nearby: NearbyManager
 
+    /** Files another app asked us to send; the screen picks them up and adds them to the list. */
+    private var sharedUris by mutableStateOf<List<Uri>>(emptyList())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         nearby = NearbyManager(applicationContext)
+        if (savedInstanceState == null) sharedUris = extractShared(intent)
 
         setContent {
             OrxTheme {
@@ -48,8 +53,23 @@ class MainActivity : ComponentActivity() {
                 var appsLoading by remember { mutableStateOf(true) }
                 var vtKey by remember { mutableStateOf(Prefs.vtKey(applicationContext)) }
                 var deleteTick by remember { mutableIntStateOf(0) }
+                var historyClearTick by remember { mutableIntStateOf(0) }
+                val history = remember(state.historyTick, historyClearTick) { History.load(applicationContext) }
                 val receivedApps = remember(state.receivedTick, deleteTick) {
                     ReceivedApps.list(applicationContext)
+                }
+
+                // Files shared to orx share from another app (the "Share" button in Gallery, Files, ...).
+                LaunchedEffect(sharedUris) {
+                    if (sharedUris.isNotEmpty()) {
+                        val uris = sharedUris
+                        sharedUris = emptyList()
+                        val added = withContext(Dispatchers.IO) {
+                            uris.map { PickedFiles.describe(applicationContext, it) }
+                        }
+                        pickedFiles = (pickedFiles + added).distinctBy { it.uri }
+                        tab = 0
+                    }
                 }
 
                 LaunchedEffect(Unit) {
@@ -208,10 +228,40 @@ class MainActivity : ComponentActivity() {
                     onConnect = { nearby.connectTo(it) },
                     onAccept = { nearby.acceptPending() },
                     onReject = { nearby.rejectPending() },
+                    history = history,
+                    onClearHistory = {
+                        History.clear(applicationContext)
+                        historyClearTick += 1
+                    },
                 )
             }
         }
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        sharedUris = extractShared(intent)
+    }
+
+    private fun extractShared(i: Intent?): List<Uri> {
+        if (i == null) return emptyList()
+        return when (i.action) {
+            Intent.ACTION_SEND -> listOfNotNull(streamUri(i))
+            Intent.ACTION_SEND_MULTIPLE -> streamUris(i)
+            else -> emptyList()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun streamUri(i: Intent): Uri? =
+        if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        else i.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+
+    @Suppress("DEPRECATION")
+    private fun streamUris(i: Intent): List<Uri> =
+        (if (Build.VERSION.SDK_INT >= 33) i.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        else i.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)) ?: emptyList()
 
     override fun onDestroy() {
         super.onDestroy()

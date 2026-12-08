@@ -117,4 +117,10 @@
     <string name="battery_low">Battery use: low (estimate)</string>
     <string name="battery_medium">Battery use: medium (estimate)</string>
     <string name="battery_high">Battery use: high (estimate)</string>
+    <string name="history_title">Recent transfers</string>
+    <string name="history_clear">Clear</string>
+    <string name="history_sent">Sent</string>
+    <string name="history_received">Received</string>
+    <string name="status_speed">Speed: %1$s/s</string>
+    <string name="status_speed_eta">Speed: %1$s/s  •  %2$s left</string>
 </resources>

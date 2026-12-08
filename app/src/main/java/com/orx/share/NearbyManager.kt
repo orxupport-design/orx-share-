@@ -61,6 +61,12 @@ class NearbyManager(context: Context) {
         val error: String? = null,
         /** Increases every time a received file has been fully saved, so the UI can refresh its lists. */
         val receivedTick: Int = 0,
+        /** Current transfer speed in bytes per second (0 = not known yet). */
+        val speedBps: Long = 0,
+        /** Estimated seconds left, or -1 when unknown. */
+        val etaSec: Long = -1,
+        /** Increases every time the transfer history changes. */
+        val historyTick: Int = 0,
     )
 
     private val appContext = context.applicationContext
@@ -82,6 +88,17 @@ class NearbyManager(context: Context) {
     private val sendingIds = ConcurrentHashMap.newKeySet<Long>()
     private val progressMap = ConcurrentHashMap<Long, Pair<Long, Long>>() // id -> (transferred, total)
     private val pendingSaves = AtomicInteger(0)
+    private val sendingMeta = ConcurrentHashMap<Long, Pair<String, Long>>() // id -> (name, size)
+
+    /** When the current transfer started (ms), used for speed and time-left. 0 = not started. */
+    @Volatile private var startMs = 0L
+
+    private fun addHistory(name: String, size: Long, sent: Boolean) {
+        // App files are named "<package>@<time>__<file>.apk"; show just the package.
+        val shown = if (ReceivedApps.isAppFileName(name)) name.substringBefore("@") else name
+        History.add(appContext, HistoryEntry(shown, size, sent, System.currentTimeMillis()))
+        _state.update { it.copy(historyTick = it.historyTick + 1) }
+    }
 
     // ---------- Start / stop ----------
 
@@ -121,8 +138,11 @@ class NearbyManager(context: Context) {
         incomingFiles.clear()
         sendingIds.clear()
         progressMap.clear()
+        sendingMeta.clear()
         pendingSaves.set(0)
-        _state.value = UiState()
+        startMs = 0L
+        // Keep the history counter so the history list never goes backwards.
+        _state.value = UiState(historyTick = _state.value.historyTick)
     }
 
     private fun fail(e: Exception? = null) {
@@ -151,8 +171,12 @@ class NearbyManager(context: Context) {
     fun sendFiles(items: List<SendItem>) {
         val target = connectedId ?: return
         progressMap.clear()
+        startMs = System.currentTimeMillis()
         _state.update {
-            it.copy(transferring = true, sending = true, done = false, failed = false, error = null, progress = 0)
+            it.copy(
+                transferring = true, sending = true, done = false, failed = false, error = null,
+                progress = 0, speedBps = 0, etaSec = -1,
+            )
         }
         var sent = 0
         for (item in items) {
@@ -161,6 +185,7 @@ class NearbyManager(context: Context) {
             val payload = Payload.fromFile(pfd)
             sendingIds.add(payload.id)
             val name = item.name ?: queryName(item.uri) ?: "file_${payload.id}"
+            sendingMeta[payload.id] = name to pfd.statSize.coerceAtLeast(0L)
             // Send the file name first, then the file itself.
             client.sendPayload(target, Payload.fromBytes("FILE:${payload.id}:$name".toByteArray()))
             client.sendPayload(target, payload)
@@ -248,6 +273,7 @@ class NearbyManager(context: Context) {
                 }
                 Payload.Type.FILE -> {
                     incomingFiles[payload.id] = payload
+                    if (startMs == 0L) startMs = System.currentTimeMillis()
                     _state.update {
                         it.copy(transferring = true, sending = false, done = false, failed = false, error = null)
                     }
@@ -265,12 +291,22 @@ class NearbyManager(context: Context) {
             val pct = ((done * 100) / total).toInt().coerceIn(0, 100)
 
             when (update.status) {
-                PayloadTransferUpdate.Status.IN_PROGRESS ->
-                    _state.update { it.copy(progress = pct) }
+                PayloadTransferUpdate.Status.IN_PROGRESS -> {
+                    val elapsed = System.currentTimeMillis() - startMs
+                    var speed = 0L
+                    var eta = -1L
+                    // Wait a second before showing a speed, so the first numbers are not wild guesses.
+                    if (startMs > 0 && elapsed >= 1000 && done > 0) {
+                        speed = done * 1000 / elapsed
+                        if (speed > 0) eta = ((total - done) / speed).coerceAtLeast(0)
+                    }
+                    _state.update { it.copy(progress = pct, speedBps = speed, etaSec = eta) }
+                }
 
                 PayloadTransferUpdate.Status.SUCCESS -> {
                     val received = incomingFiles.remove(update.payloadId)
                     sendingIds.remove(update.payloadId)
+                    sendingMeta.remove(update.payloadId)?.let { (name, size) -> addHistory(name, size, sent = true) }
                     if (received != null) {
                         pendingSaves.incrementAndGet()
                         saveReceived(received)
@@ -290,7 +326,10 @@ class NearbyManager(context: Context) {
     /** The transfer is "done" only when nothing is in flight AND every received file is saved to disk. */
     private fun maybeFinish() {
         if (sendingIds.isEmpty() && incomingFiles.isEmpty() && pendingSaves.get() == 0) {
-            _state.update { it.copy(progress = 100, transferring = false, done = !it.failed) }
+            startMs = 0L
+            _state.update {
+                it.copy(progress = 100, transferring = false, done = !it.failed, speedBps = 0, etaSec = -1)
+            }
         }
     }
 
@@ -346,6 +385,7 @@ class NearbyManager(context: Context) {
                         receivedTick = it.receivedTick + 1,
                     )
                 }
+                addHistory(target.name, target.length(), sent = false)
             } catch (e: Exception) {
                 _state.update { it.copy(failed = true, error = e.message) }
             } finally {

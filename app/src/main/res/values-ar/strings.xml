@@ -117,4 +117,10 @@
     <string name="battery_low">استهلاك البطارية: منخفض (تقدير)</string>
     <string name="battery_medium">استهلاك البطارية: متوسط (تقدير)</string>
     <string name="battery_high">استهلاك البطارية: مرتفع (تقدير)</string>
+    <string name="history_title">آخر عمليات النقل</string>
+    <string name="history_clear">مسح</string>
+    <string name="history_sent">تم الإرسال</string>
+    <string name="history_received">تم الاستلام</string>
+    <string name="status_speed">السرعة: %1$s/ث</string>
+    <string name="status_speed_eta">السرعة: %1$s/ث  •  متبقي %2$s</string>
 </resources>
