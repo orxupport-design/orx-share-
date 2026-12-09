@@ -12,8 +12,22 @@ android {
         applicationId = "com.orx.share"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+    }
+
+    // A fixed signing key, so every new build installs OVER the old one (no need to uninstall first).
+    // The key file is rebuilt from orx-debug.keystore.b64 by the build workflow.
+    signingConfigs {
+        getByName("debug") {
+            val ks = file("orx-debug.keystore")
+            if (ks.exists()) {
+                storeFile = ks
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
     }
 
     buildTypes {

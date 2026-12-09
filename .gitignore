@@ -8,3 +8,6 @@
 /captures/
 *.jks
 *.keystore
+
+# decoded signing key is rebuilt by the workflow
+app/orx-debug.keystore

@@ -1,3 +1,5 @@
+name: Build APK
+
 on:
   workflow_dispatch:
   push:
@@ -17,6 +19,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
+
+      - name: Restore the fixed signing key
+        run: base64 -d app/orx-debug.keystore.b64 > app/orx-debug.keystore
 
       - name: Build debug APK
         run: gradle :app:assembleDebug
