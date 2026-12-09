@@ -123,4 +123,20 @@
     <string name="history_received">تم الاستلام</string>
     <string name="status_speed">السرعة: %1$s/ث</string>
     <string name="status_speed_eta">السرعة: %1$s/ث  •  متبقي %2$s</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="lang_system">حسب لغة الهاتف</string>
+    <string name="settings_language_note">تغيير اللغة يعيد فتح الشاشة، لذلك تُمسح الملفات المختارة.</string>
+    <string name="settings_language_busy">أنهِ النقل الحالي أو أوقفه لتغيير اللغة.</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="theme_system">حسب الهاتف</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_security">الأمان</string>
+    <string name="settings_vt_on">الفحص عبر الإنترنت: يعمل</string>
+    <string name="settings_vt_off">الفحص عبر الإنترنت: متوقف (اضغط للإعداد)</string>
+    <string name="settings_data">البيانات</string>
+    <string name="settings_clear_history">مسح سجل النقل</string>
+    <string name="settings_about">عن التطبيق</string>
+    <string name="settings_folder">الملفات المستلمة تُحفظ في: %1$s</string>
 </resources>

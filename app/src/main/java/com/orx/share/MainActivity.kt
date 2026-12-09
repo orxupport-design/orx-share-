@@ -1,6 +1,7 @@
 package com.orx.share
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -38,7 +39,8 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) sharedUris = extractShared(intent)
 
         setContent {
-            OrxTheme {
+            var themeMode by remember { mutableStateOf(AppSettings.theme(applicationContext)) }
+            OrxTheme(themeMode) {
                 val state by nearby.state.collectAsStateWithLifecycle()
                 val scope = rememberCoroutineScope()
 
@@ -206,7 +208,7 @@ class MainActivity : ComponentActivity() {
                         vtKey = key
                     },
                     receivedApps = receivedApps,
-                    scanApp = { group -> ApkScanner.scan(applicationContext, group, vtKey) },
+                    scanApp = { group -> ApkScanner.scan(this@MainActivity, group, vtKey) },
                     onInstallApp = { installApp(it) },
                     onDeleteApp = { group ->
                         group.files.forEach { it.delete() }
@@ -233,9 +235,24 @@ class MainActivity : ComponentActivity() {
                         History.clear(applicationContext)
                         historyClearTick += 1
                     },
+                    language = AppSettings.lang(applicationContext),
+                    onLanguage = { code ->
+                        AppSettings.setLang(applicationContext, code)
+                        recreate() // reopen the screen so every text uses the new language
+                    },
+                    themeMode = themeMode,
+                    onTheme = { mode ->
+                        AppSettings.setTheme(applicationContext, mode)
+                        themeMode = mode
+                    },
                 )
             }
         }
+    }
+
+    // Use the language chosen inside the app (Settings) instead of the phone's language.
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppSettings.wrap(newBase))
     }
 
     override fun onNewIntent(intent: Intent) {

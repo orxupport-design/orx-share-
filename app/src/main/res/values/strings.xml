@@ -123,4 +123,20 @@
     <string name="history_received">Received</string>
     <string name="status_speed">Speed: %1$s/s</string>
     <string name="status_speed_eta">Speed: %1$s/s  •  %2$s left</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_system">Phone default</string>
+    <string name="settings_language_note">Changing the language reopens the screen, so chosen files are cleared.</string>
+    <string name="settings_language_busy">Finish or stop the current transfer to change the language.</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="theme_system">Follow phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_security">Security</string>
+    <string name="settings_vt_on">Online scan: on</string>
+    <string name="settings_vt_off">Online scan: off (tap to set up)</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_clear_history">Clear transfer history</string>
+    <string name="settings_about">About</string>
+    <string name="settings_folder">Received files are saved in: %1$s</string>
 </resources>

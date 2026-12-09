@@ -97,11 +97,16 @@ fun HomeScreen(
     onReject: () -> Unit,
     history: List<HistoryEntry>,
     onClearHistory: () -> Unit,
+    language: String,
+    onLanguage: (String) -> Unit,
+    themeMode: String,
+    onTheme: (String) -> Unit,
 ) {
     val idle = state.phase == NearbyManager.Phase.IDLE
     val gradient = Brush.linearGradient(listOf(OrxCyan, OrxViolet))
     var showVt by remember { mutableStateOf(false) }
     var showPicker by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
 
     Box(
         Modifier
@@ -434,6 +439,29 @@ fun HomeScreen(
                 }
             }
         }
+        IconButton(
+            onClick = { showSettings = true },
+            modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
+        ) {
+            Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.settings_title), tint = OrxMuted)
+        }
+    }
+
+    if (showSettings) {
+        val ctx = LocalContext.current
+        SettingsDialog(
+            language = language,
+            onLanguage = onLanguage,
+            canChangeLanguage = idle,
+            themeMode = themeMode,
+            onTheme = onTheme,
+            vtOn = vtKey.isNotBlank(),
+            onOpenVt = { showVt = true },
+            historyCount = history.size,
+            onClearHistory = onClearHistory,
+            versionName = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" },
+            onDismiss = { showSettings = false },
+        )
     }
 
     if (showPicker) {

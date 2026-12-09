@@ -1,5 +1,6 @@
 package com.orx.share.ui
 
+import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -7,11 +8,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
 private class Palette(
     val bg: Color,
@@ -69,11 +73,26 @@ private val LightScheme = lightColorScheme(
     onSurface = LightPalette.text,
 )
 
-/** Follows the phone's dark / light setting. */
+/** [mode] is "system" (follow the phone), "light" or "dark". */
 @Composable
-fun OrxTheme(content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
+fun OrxTheme(mode: String = "system", content: @Composable () -> Unit) {
+    val dark = when (mode) {
+        "light" -> false
+        "dark" -> true
+        else -> isSystemInDarkTheme()
+    }
     current = if (dark) DarkPalette else LightPalette
+
+    // Keep the status / navigation bar icons readable on the chosen background.
+    val view = LocalView.current
+    SideEffect {
+        val window = (view.context as? Activity)?.window
+        if (window != null) {
+            val controller = WindowCompat.getInsetsController(window, view)
+            controller.isAppearanceLightStatusBars = !dark
+            controller.isAppearanceLightNavigationBars = !dark
+        }
+    }
     MaterialTheme(colorScheme = if (dark) DarkScheme else LightScheme) {
         // Surface sets the default text color; without it text can be unreadable on the background.
         Surface(modifier = Modifier.fillMaxSize(), color = OrxBg, contentColor = OrxText, content = content)
