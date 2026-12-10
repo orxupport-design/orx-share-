@@ -240,6 +240,7 @@ class MainActivity : ComponentActivity() {
                         AppSettings.setLang(applicationContext, code)
                         recreate() // reopen the screen so every text uses the new language
                     },
+                    onPcActivity = { historyClearTick += 1; storage = StorageInfo.read(); deleteTick += 1 },
                     themeMode = themeMode,
                     onTheme = { mode ->
                         AppSettings.setTheme(applicationContext, mode)

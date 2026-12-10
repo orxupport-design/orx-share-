@@ -139,4 +139,17 @@
     <string name="settings_clear_history">مسح سجل النقل</string>
     <string name="settings_about">عن التطبيق</string>
     <string name="settings_folder">الملفات المستلمة تُحفظ في: %1$s</string>
+    <string name="pc_button">المشاركة مع الكمبيوتر</string>
+    <string name="pc_title">المشاركة مع الكمبيوتر</string>
+    <string name="pc_intro">افتح صفحة على الكمبيوتر لتنزيل ملفات من هذا الهاتف أو إرسال ملفات إليه. يجب أن يكون الاثنان على نفس شبكة الواي فاي (أو الكمبيوتر متصل بنقطة اتصال هذا الهاتف).</string>
+    <string name="pc_files_note">الملفات التي اخترتها في تبويب الملفات تظهر على الكمبيوتر للتنزيل. والملفات المرسلة من الكمبيوتر تُحفظ في مجلد الملفات المستلمة. لتعديل مستند: نزّله، وعدّله على الكمبيوتر، ثم أرسله مرة أخرى.</string>
+    <string name="pc_no_wifi">لا توجد شبكة واي فاي أو نقطة اتصال. اتصل بالواي فاي أولًا.</string>
+    <string name="pc_error">تعذر التشغيل: %1$s</string>
+    <string name="pc_start">ابدأ المشاركة</string>
+    <string name="pc_step_address">1) على الكمبيوتر افتح هذا العنوان في المتصفح:</string>
+    <string name="pc_step_code">2) أدخل هذا الرمز:</string>
+    <string name="pc_locked">تم القفل بعد عدة محاولات برمز خاطئ. أوقف المشاركة وابدأ من جديد.</string>
+    <string name="pc_warning">أي شخص على هذه الشبكة يعرف الرمز يستطيع استخدام هذه الصفحة. أوقف المشاركة عند الانتهاء.</string>
+    <string name="pc_activity">تم نقله</string>
+    <string name="pc_stop">إيقاف المشاركة</string>
 </resources>

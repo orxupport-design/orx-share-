@@ -135,4 +135,17 @@
     <string name="settings_clear_history">Borrar el historial de transferencias</string>
     <string name="settings_about">Acerca de</string>
     <string name="settings_folder">Los archivos recibidos se guardan en: %1$s</string>
+    <string name="pc_button">Compartir con el ordenador</string>
+    <string name="pc_title">Compartir con el ordenador</string>
+    <string name="pc_intro">Abre una página en tu ordenador para descargar archivos de este teléfono o enviarle archivos. Ambos deben estar en la misma red Wi-Fi (o el ordenador en la zona Wi-Fi de este teléfono).</string>
+    <string name="pc_files_note">Los archivos elegidos en la pestaña Archivos están disponibles para descargar en el ordenador. Los archivos enviados desde el ordenador se guardan en la carpeta de recibidos. Para editar un documento: descárgalo, edítalo en el ordenador y vuelve a enviarlo.</string>
+    <string name="pc_no_wifi">No se encontró Wi-Fi ni zona Wi-Fi. Conéctate primero a una red Wi-Fi.</string>
+    <string name="pc_error">No se pudo iniciar: %1$s</string>
+    <string name="pc_start">Iniciar uso compartido</string>
+    <string name="pc_step_address">1) En el ordenador, abre esta dirección en un navegador:</string>
+    <string name="pc_step_code">2) Introduce este código:</string>
+    <string name="pc_locked">Bloqueado tras demasiados códigos incorrectos. Detén el uso compartido y empieza de nuevo.</string>
+    <string name="pc_warning">Cualquiera en esta red que conozca el código puede usar esta página. Detén el uso compartido al terminar.</string>
+    <string name="pc_activity">Transferido</string>
+    <string name="pc_stop">Detener uso compartido</string>
 </resources>

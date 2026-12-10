@@ -135,4 +135,17 @@
     <string name="settings_clear_history">Effacer l\'historique des transferts</string>
     <string name="settings_about">À propos</string>
     <string name="settings_folder">Les fichiers reçus sont enregistrés dans : %1$s</string>
+    <string name="pc_button">Partager avec l\'ordinateur</string>
+    <string name="pc_title">Partager avec l\'ordinateur</string>
+    <string name="pc_intro">Ouvrez une page sur votre ordinateur pour télécharger des fichiers depuis ce téléphone ou lui en envoyer. Les deux doivent être sur le même Wi-Fi (ou l\'ordinateur sur le point d\'accès de ce téléphone).</string>
+    <string name="pc_files_note">Les fichiers choisis dans l\'onglet Fichiers sont disponibles au téléchargement sur l\'ordinateur. Les fichiers envoyés depuis l\'ordinateur sont enregistrés dans le dossier des fichiers reçus. Pour modifier un document : téléchargez-le, modifiez-le sur l\'ordinateur, puis renvoyez-le.</string>
+    <string name="pc_no_wifi">Aucun Wi-Fi ni point d\'accès trouvé. Connectez-vous d\'abord au Wi-Fi.</string>
+    <string name="pc_error">Démarrage impossible : %1$s</string>
+    <string name="pc_start">Démarrer le partage</string>
+    <string name="pc_step_address">1) Sur l\'ordinateur, ouvrez cette adresse dans un navigateur :</string>
+    <string name="pc_step_code">2) Saisissez ce code :</string>
+    <string name="pc_locked">Verrouillé après trop de codes incorrects. Arrêtez le partage et recommencez.</string>
+    <string name="pc_warning">Toute personne sur ce réseau qui connaît le code peut utiliser cette page. Arrêtez le partage quand vous avez fini.</string>
+    <string name="pc_activity">Transféré</string>
+    <string name="pc_stop">Arrêter le partage</string>
 </resources>

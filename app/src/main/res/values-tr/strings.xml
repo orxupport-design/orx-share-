@@ -135,4 +135,17 @@
     <string name="settings_clear_history">Aktarım geçmişini temizle</string>
     <string name="settings_about">Hakkında</string>
     <string name="settings_folder">Alınan dosyalar şuraya kaydedilir: %1$s</string>
+    <string name="pc_button">Bilgisayarla paylaş</string>
+    <string name="pc_title">Bilgisayarla paylaş</string>
+    <string name="pc_intro">Bu telefondan dosya indirmek veya telefona dosya göndermek için bilgisayarınızda bir sayfa açın. İkisi de aynı Wi-Fi ağında olmalı (veya bilgisayar bu telefonun hotspot\'una bağlı olmalı).</string>
+    <string name="pc_files_note">Dosyalar sekmesinde seçtiğiniz dosyalar bilgisayarda indirilebilir. Bilgisayardan gönderilen dosyalar alınan dosyalar klasörüne kaydedilir. Belge düzenlemek için: indirin, bilgisayarda düzenleyin, sonra geri gönderin.</string>
+    <string name="pc_no_wifi">Wi-Fi veya hotspot bulunamadı. Önce Wi-Fi\'ye bağlanın.</string>
+    <string name="pc_error">Başlatılamadı: %1$s</string>
+    <string name="pc_start">Paylaşımı başlat</string>
+    <string name="pc_step_address">1) Bilgisayarda bir tarayıcıda bu adresi açın:</string>
+    <string name="pc_step_code">2) Bu kodu girin:</string>
+    <string name="pc_locked">Çok fazla yanlış kod girildiği için kilitlendi. Paylaşımı durdurup yeniden başlatın.</string>
+    <string name="pc_warning">Bu ağdaki kodu bilen herkes bu sayfayı kullanabilir. İşiniz bitince paylaşımı durdurun.</string>
+    <string name="pc_activity">Aktarılanlar</string>
+    <string name="pc_stop">Paylaşımı durdur</string>
 </resources>

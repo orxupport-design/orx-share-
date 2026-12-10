@@ -139,4 +139,17 @@
     <string name="settings_clear_history">Clear transfer history</string>
     <string name="settings_about">About</string>
     <string name="settings_folder">Received files are saved in: %1$s</string>
+    <string name="pc_button">Share with computer</string>
+    <string name="pc_title">Share with computer</string>
+    <string name="pc_intro">Open a page on your computer to download files from this phone or send files to it. Both must be on the same Wi-Fi (or the computer on this phone\'s hotspot).</string>
+    <string name="pc_files_note">Files chosen in the Files tab are available for download on the computer. Files sent from the computer are saved in the received folder. To edit a document: download it, edit it on the computer, then send it back.</string>
+    <string name="pc_no_wifi">No Wi-Fi or hotspot found. Connect to Wi-Fi first.</string>
+    <string name="pc_error">Could not start: %1$s</string>
+    <string name="pc_start">Start sharing</string>
+    <string name="pc_step_address">1) On the computer, open this address in a browser:</string>
+    <string name="pc_step_code">2) Enter this code:</string>
+    <string name="pc_locked">Locked after too many wrong codes. Stop sharing and start again.</string>
+    <string name="pc_warning">Anyone on this network who knows the code can use this page. Stop sharing when you finish.</string>
+    <string name="pc_activity">Transferred</string>
+    <string name="pc_stop">Stop sharing</string>
 </resources>

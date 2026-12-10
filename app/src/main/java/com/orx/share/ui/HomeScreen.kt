@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Settings
@@ -101,12 +102,14 @@ fun HomeScreen(
     onLanguage: (String) -> Unit,
     themeMode: String,
     onTheme: (String) -> Unit,
+    onPcActivity: () -> Unit,
 ) {
     val idle = state.phase == NearbyManager.Phase.IDLE
     val gradient = Brush.linearGradient(listOf(OrxCyan, OrxViolet))
     var showVt by remember { mutableStateOf(false) }
     var showPicker by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
+    var showPc by remember { mutableStateOf(false) }
 
     Box(
         Modifier
@@ -326,6 +329,19 @@ fun HomeScreen(
                 }
             }
 
+            if (idle) {
+                Spacer(Modifier.height(12.dp))
+                OutlinedButton(
+                    onClick = { showPc = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                ) {
+                    Icon(Icons.Rounded.Computer, null)
+                    Spacer(Modifier.size(8.dp))
+                    Text(stringResource(R.string.pc_button))
+                }
+            }
+
             Spacer(Modifier.height(20.dp))
             StatusBlock(state)
 
@@ -445,6 +461,14 @@ fun HomeScreen(
         ) {
             Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.settings_title), tint = OrxMuted)
         }
+    }
+
+    if (showPc) {
+        PcShareDialog(
+            files = pickedFiles,
+            onActivity = onPcActivity,
+            onDismiss = { showPc = false },
+        )
     }
 
     if (showSettings) {
