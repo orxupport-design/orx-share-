@@ -81,6 +81,7 @@ fun SettingsDialog(
     historyCount: Int,
     onClearHistory: () -> Unit,
     versionName: String,
+    onShowGuide: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val ctx = LocalContext.current
@@ -182,6 +183,10 @@ fun SettingsDialog(
                         Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
                         Text(stringResource(R.string.app_version, versionName), color = OrxMuted, fontSize = 13.sp)
                         Text(stringResource(R.string.tagline), color = OrxMuted, fontSize = 13.sp)
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+                        ChoiceRow(stringResource(R.string.settings_guide), selected = false, onClick = onShowGuide)
                     }
                     Spacer(Modifier.height(32.dp))
                 }

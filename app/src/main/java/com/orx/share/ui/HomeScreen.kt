@@ -103,6 +103,7 @@ fun HomeScreen(
     themeMode: String,
     onTheme: (String) -> Unit,
     onPcActivity: () -> Unit,
+    onShowGuide: () -> Unit,
 ) {
     val idle = state.phase == NearbyManager.Phase.IDLE
     val gradient = Brush.linearGradient(listOf(OrxCyan, OrxViolet))
@@ -483,6 +484,10 @@ fun HomeScreen(
             onOpenVt = { showVt = true },
             historyCount = history.size,
             onClearHistory = onClearHistory,
+            onShowGuide = {
+                showSettings = false
+                onShowGuide()
+            },
             versionName = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" },
             onDismiss = { showSettings = false },
         )

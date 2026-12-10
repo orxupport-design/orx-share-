@@ -152,4 +152,15 @@
     <string name="pc_warning">أي شخص على هذه الشبكة يعرف الرمز يستطيع استخدام هذه الصفحة. أوقف المشاركة عند الانتهاء.</string>
     <string name="pc_activity">تم نقله</string>
     <string name="pc_stop">إيقاف المشاركة</string>
+    <string name="onb_title_1">أرسل أي شيء بسرعة</string>
+    <string name="onb_body_1">شارك الملفات والصور والتطبيقات بين الهواتف عبر Wi-Fi Direct. لا تحتاج إنترنت، والاتصال مشفّر.</string>
+    <string name="onb_title_2">آمن بطبيعته</string>
+    <string name="onb_body_2">يؤكد الهاتفان نفس الرمز قبل الاتصال. تُفحص التطبيقات المستلمة لأجلك، ولا يظهر تحذير إلا إذا بدا شيء ضارًا.</string>
+    <string name="onb_title_3">هل سيعمل على هاتفي؟</string>
+    <string name="onb_body_3">للتطبيق أو اللعبة المستلمة ترى هل تناسب هاتفك مع تقدير لاستهلاك البطارية. ويمكنك أيضًا مشاركة الملفات مع الكمبيوتر من متصفحه.</string>
+    <string name="onb_permissions">عند الضغط على إرسال أو استلام يطلب أندرويد إذن الأجهزة القريبة والموقع. تُستخدم فقط للعثور على الهاتف الآخر.</string>
+    <string name="onb_skip">تخطي</string>
+    <string name="onb_next">التالي</string>
+    <string name="onb_start">ابدأ</string>
+    <string name="settings_guide">عرض دليل الترحيب</string>
 </resources>

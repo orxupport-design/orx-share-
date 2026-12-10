@@ -148,4 +148,15 @@
     <string name="pc_warning">Bu ağdaki kodu bilen herkes bu sayfayı kullanabilir. İşiniz bitince paylaşımı durdurun.</string>
     <string name="pc_activity">Aktarılanlar</string>
     <string name="pc_stop">Paylaşımı durdur</string>
+    <string name="onb_title_1">Her şeyi hızlıca gönderin</string>
+    <string name="onb_body_1">Telefonlar arasında Wi-Fi Direct ile dosya, fotoğraf ve uygulama paylaşın. İnternet gerekmez ve bağlantı şifrelidir.</string>
+    <string name="onb_title_2">Tasarımdan güvenli</string>
+    <string name="onb_body_2">Bağlanmadan önce iki telefon da aynı kodu onaylar. Alınan uygulamalar sizin için kontrol edilir ve yalnızca zararlı görünen bir şey varsa uyarılırsınız.</string>
+    <string name="onb_title_3">Telefonumda çalışır mı?</string>
+    <string name="onb_body_3">Alınan bir uygulama veya oyun için telefonunuza uyup uymadığını ve tahmini pil kullanımını görürsünüz. Ayrıca tarayıcısı üzerinden bir bilgisayarla dosya paylaşabilirsiniz.</string>
+    <string name="onb_permissions">Gönder veya Al\'a dokunduğunuzda Android, Yakındaki cihazlar ve Konum izinlerini ister. Yalnızca diğer telefonu bulmak için kullanılır.</string>
+    <string name="onb_skip">Atla</string>
+    <string name="onb_next">İleri</string>
+    <string name="onb_start">Başla</string>
+    <string name="settings_guide">Karşılama rehberini göster</string>
 </resources>

@@ -148,4 +148,15 @@
     <string name="pc_warning">Cualquiera en esta red que conozca el código puede usar esta página. Detén el uso compartido al terminar.</string>
     <string name="pc_activity">Transferido</string>
     <string name="pc_stop">Detener uso compartido</string>
+    <string name="onb_title_1">Envía todo, rápido</string>
+    <string name="onb_body_1">Comparte archivos, fotos y apps entre teléfonos con Wi-Fi Direct. No necesitas internet y la conexión está cifrada.</string>
+    <string name="onb_title_2">Seguro por diseño</string>
+    <string name="onb_body_2">Ambos teléfonos confirman el mismo código antes de conectarse. Las apps recibidas se revisan por ti y solo se te avisa si algo parece dañino.</string>
+    <string name="onb_title_3">¿Funcionará en mi teléfono?</string>
+    <string name="onb_body_3">Para una app o juego recibido ves si encaja con tu teléfono y una estimación de su uso de batería. También puedes compartir archivos con un ordenador desde su navegador.</string>
+    <string name="onb_permissions">Al pulsar Enviar o Recibir, Android pide los permisos de Dispositivos cercanos y Ubicación. Solo se usan para encontrar el otro teléfono.</string>
+    <string name="onb_skip">Omitir</string>
+    <string name="onb_next">Siguiente</string>
+    <string name="onb_start">Empezar</string>
+    <string name="settings_guide">Mostrar la guía de bienvenida</string>
 </resources>

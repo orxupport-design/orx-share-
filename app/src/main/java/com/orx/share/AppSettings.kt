@@ -27,6 +27,12 @@ object AppSettings {
         sp(ctx).edit().putString("theme", mode).apply()
     }
 
+    fun onboardingDone(ctx: Context): Boolean = sp(ctx).getBoolean("onboarding_done", false)
+
+    fun setOnboardingDone(ctx: Context) {
+        sp(ctx).edit().putBoolean("onboarding_done", true).apply()
+    }
+
     /** Makes the activity use the chosen language (and its text direction) instead of the phone's. */
     fun wrap(base: Context): Context {
         val code = lang(base)

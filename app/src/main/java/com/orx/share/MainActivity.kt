@@ -20,6 +20,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.orx.share.ui.HomeScreen
+import com.orx.share.ui.OnboardingDialog
 import com.orx.share.ui.OrxTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -56,6 +57,7 @@ class MainActivity : ComponentActivity() {
                 var vtKey by remember { mutableStateOf(Prefs.vtKey(applicationContext)) }
                 var deleteTick by remember { mutableIntStateOf(0) }
                 var historyClearTick by remember { mutableIntStateOf(0) }
+                var showGuide by remember { mutableStateOf(!AppSettings.onboardingDone(applicationContext)) }
                 val history = remember(state.historyTick, historyClearTick) { History.load(applicationContext) }
                 val receivedApps = remember(state.receivedTick, deleteTick) {
                     ReceivedApps.list(applicationContext)
@@ -240,6 +242,7 @@ class MainActivity : ComponentActivity() {
                         AppSettings.setLang(applicationContext, code)
                         recreate() // reopen the screen so every text uses the new language
                     },
+                    onShowGuide = { showGuide = true },
                     onPcActivity = { historyClearTick += 1; storage = StorageInfo.read(); deleteTick += 1 },
                     themeMode = themeMode,
                     onTheme = { mode ->
@@ -247,6 +250,13 @@ class MainActivity : ComponentActivity() {
                         themeMode = mode
                     },
                 )
+
+                if (showGuide) {
+                    OnboardingDialog(onFinish = {
+                        AppSettings.setOnboardingDone(applicationContext)
+                        showGuide = false
+                    })
+                }
             }
         }
     }

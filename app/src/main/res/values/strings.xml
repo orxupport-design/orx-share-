@@ -152,4 +152,15 @@
     <string name="pc_warning">Anyone on this network who knows the code can use this page. Stop sharing when you finish.</string>
     <string name="pc_activity">Transferred</string>
     <string name="pc_stop">Stop sharing</string>
+    <string name="onb_title_1">Send anything, fast</string>
+    <string name="onb_body_1">Share files, photos and apps between phones over Wi-Fi Direct. No internet needed, and the connection is encrypted.</string>
+    <string name="onb_title_2">Safe by design</string>
+    <string name="onb_body_2">Both phones confirm the same code before connecting. Received apps are checked for you, and you are warned only when something looks harmful.</string>
+    <string name="onb_title_3">Will it run on my phone?</string>
+    <string name="onb_body_3">For a received app or game you see if it suits your phone and an estimate of its battery use. You can also share files with a computer from its browser.</string>
+    <string name="onb_permissions">When you tap Send or Receive, Android asks for Nearby devices and location permissions. They are only used to find the other phone.</string>
+    <string name="onb_skip">Skip</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_start">Get started</string>
+    <string name="settings_guide">Show the welcome guide</string>
 </resources>
