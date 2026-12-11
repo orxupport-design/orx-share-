@@ -168,4 +168,5 @@
     <string name="nav_apps">التطبيقات المستلمة</string>
     <string name="nav_computer">الكمبيوتر</string>
     <string name="received_empty">لا توجد تطبيقات مستلمة بعد. التطبيقات المرسلة إليك من هاتف آخر تظهر هنا.</string>
+    <string name="open_failed">تعذّر فتح هذا الملف</string>
 </resources>

@@ -14,6 +14,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -395,7 +396,16 @@ fun HomeScreen(
                 ) {
                     history.take(10).forEach { h ->
                         Row(
-                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable(enabled = !h.sent && h.path.isNotEmpty()) {
+                                    if (!openReceivedFile(ctx, h.path)) {
+                                        android.widget.Toast.makeText(
+                                            ctx, ctx.getString(R.string.open_failed), android.widget.Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
+                                .padding(horizontal = 16.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
@@ -769,8 +779,28 @@ private fun OrnamentDivider() {
             val topLeft = androidx.compose.ui.geometry.Offset((size.width - s) / 2, (size.height - s) / 2)
             val sq = androidx.compose.ui.geometry.Size(s, s)
             drawRect(OrxCyan, topLeft, sq)
-            androidx.compose.ui.graphics.drawscope.rotate(45f) { drawRect(OrxCyan, topLeft, sq) }
+            rotate(45f) { drawRect(OrxCyan, topLeft, sq) }
         }
         Box(Modifier.weight(1f).height(1.dp).background(OrxMuted.copy(alpha = 0.35f)))
     }
 }
+
+/** Opens a received file with whatever app on the phone can show it. Returns false if it can't. */
+private fun openReceivedFile(ctx: android.content.Context, path: String): Boolean =
+    try {
+        val f = java.io.File(path)
+        if (!f.exists()) {
+            false
+        } else {
+            val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
+            val ext = f.extension.lowercase()
+            val mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "*/*"
+            val i = android.content.Intent(android.content.Intent.ACTION_VIEW)
+                .setDataAndType(uri, mime)
+                .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            ctx.startActivity(i)
+            true
+        }
+    } catch (e: Exception) {
+        false
+    }

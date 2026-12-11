@@ -164,4 +164,5 @@
     <string name="nav_apps">Apps recibidas</string>
     <string name="nav_computer">Ordenador</string>
     <string name="received_empty">Aún no hay apps recibidas. Las apps enviadas desde otro teléfono aparecen aquí.</string>
+    <string name="open_failed">No se puede abrir este archivo</string>
 </resources>

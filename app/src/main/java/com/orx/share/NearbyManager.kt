@@ -93,10 +93,10 @@ class NearbyManager(context: Context) {
     /** When the current transfer started (ms), used for speed and time-left. 0 = not started. */
     @Volatile private var startMs = 0L
 
-    private fun addHistory(name: String, size: Long, sent: Boolean) {
+    private fun addHistory(name: String, size: Long, sent: Boolean, path: String = "") {
         // App files are named "<package>@<time>__<file>.apk"; show just the package.
         val shown = if (ReceivedApps.isAppFileName(name)) name.substringBefore("@") else name
-        History.add(appContext, HistoryEntry(shown, size, sent, System.currentTimeMillis()))
+        History.add(appContext, HistoryEntry(shown, size, sent, System.currentTimeMillis(), path))
         _state.update { it.copy(historyTick = it.historyTick + 1) }
     }
 
@@ -385,7 +385,7 @@ class NearbyManager(context: Context) {
                         receivedTick = it.receivedTick + 1,
                     )
                 }
-                addHistory(target.name, target.length(), sent = false)
+                addHistory(target.name, target.length(), sent = false, path = if (isApp) "" else target.absolutePath)
             } catch (e: Exception) {
                 _state.update { it.copy(failed = true, error = e.message) }
             } finally {
