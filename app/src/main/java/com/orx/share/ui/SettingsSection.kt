@@ -19,7 +19,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import android.text.format.Formatter
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -84,6 +91,28 @@ fun SettingsContent(
     onShowGuide: () -> Unit,
 ) {
     val ctx = LocalContext.current
+    var filesTick by remember { mutableStateOf(0) }
+    var confirmDelete by remember { mutableStateOf(false) }
+    val receivedBytes = remember(filesTick) {
+        ReceiveDirs.root(ctx).listFiles()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
+    }
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text(stringResource(R.string.settings_delete_received)) },
+            text = { Text(stringResource(R.string.settings_delete_received_confirm, Formatter.formatFileSize(ctx, receivedBytes))) },
+            confirmButton = {
+                TextButton(onClick = {
+                    ReceiveDirs.root(ctx).listFiles()?.filter { it.isFile }?.forEach { it.delete() }
+                    filesTick++
+                    confirmDelete = false
+                }) { Text(stringResource(R.string.settings_delete_yes)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.settings_delete_no)) }
+            },
+        )
+    }
     Column(Modifier.fillMaxSize()) {
         Row(
             Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 20.dp, bottom = 4.dp),
@@ -157,6 +186,12 @@ fun SettingsContent(
                     selected = false,
                     enabled = historyCount > 0,
                     onClick = onClearHistory,
+                )
+                ChoiceRow(
+                    stringResource(R.string.settings_delete_received) + "  (" + Formatter.formatFileSize(ctx, receivedBytes) + ")",
+                    selected = false,
+                    enabled = receivedBytes > 0,
+                    onClick = { confirmDelete = true },
                 )
             }
             Text(

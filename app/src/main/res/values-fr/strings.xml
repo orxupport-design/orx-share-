@@ -165,4 +165,8 @@
     <string name="nav_computer">Ordinateur</string>
     <string name="received_empty">Aucune application reçue pour l\'instant. Les applications envoyées depuis un autre téléphone apparaissent ici.</string>
     <string name="open_failed">Impossible d\'ouvrir ce fichier</string>
+    <string name="settings_delete_received">Supprimer les fichiers reçus</string>
+    <string name="settings_delete_received_confirm">Supprimer tous les fichiers reçus (%1$s) ? Les applications reçues ne sont pas touchées.</string>
+    <string name="settings_delete_yes">Supprimer</string>
+    <string name="settings_delete_no">Annuler</string>
 </resources>

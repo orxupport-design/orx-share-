@@ -169,4 +169,8 @@
     <string name="nav_computer">Computer</string>
     <string name="received_empty">No received apps yet. Apps sent to you from another phone appear here.</string>
     <string name="open_failed">Can\'t open this file</string>
+    <string name="settings_delete_received">Delete received files</string>
+    <string name="settings_delete_received_confirm">Delete all received files (%1$s)? Received apps are not touched.</string>
+    <string name="settings_delete_yes">Delete</string>
+    <string name="settings_delete_no">Cancel</string>
 </resources>

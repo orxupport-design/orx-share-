@@ -165,4 +165,8 @@
     <string name="nav_computer">Bilgisayar</string>
     <string name="received_empty">Henüz alınan uygulama yok. Başka telefondan gönderilen uygulamalar burada görünür.</string>
     <string name="open_failed">Bu dosya açılamıyor</string>
+    <string name="settings_delete_received">Alınan dosyaları sil</string>
+    <string name="settings_delete_received_confirm">Alınan tüm dosyalar silinsin mi (%1$s)? Alınan uygulamalara dokunulmaz.</string>
+    <string name="settings_delete_yes">Sil</string>
+    <string name="settings_delete_no">İptal</string>
 </resources>

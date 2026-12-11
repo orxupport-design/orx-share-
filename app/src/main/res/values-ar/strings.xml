@@ -169,4 +169,8 @@
     <string name="nav_computer">الكمبيوتر</string>
     <string name="received_empty">لا توجد تطبيقات مستلمة بعد. التطبيقات المرسلة إليك من هاتف آخر تظهر هنا.</string>
     <string name="open_failed">تعذّر فتح هذا الملف</string>
+    <string name="settings_delete_received">حذف الملفات المستلمة</string>
+    <string name="settings_delete_received_confirm">حذف كل الملفات المستلمة (%1$s)؟ التطبيقات المستلمة لن تتأثر.</string>
+    <string name="settings_delete_yes">حذف</string>
+    <string name="settings_delete_no">إلغاء</string>
 </resources>
