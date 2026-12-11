@@ -3,6 +3,16 @@ package com.orx.share.ui
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.material.icons.rounded.Android
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -109,20 +119,22 @@ fun HomeScreen(
     val gradient = Brush.linearGradient(listOf(OrxCyan, OrxViolet))
     var showVt by remember { mutableStateOf(false) }
     var showPicker by remember { mutableStateOf(false) }
-    var showSettings by remember { mutableStateOf(false) }
     var showPc by remember { mutableStateOf(false) }
+    var section by rememberSaveable { mutableIntStateOf(0) } // 0 home, 1 received apps, 2 computer, 3 settings
 
-    Box(
+    Column(
         Modifier
             .fillMaxSize()
             .background(OrxBg)
             .systemBarsPadding()
     ) {
+    Box(Modifier.weight(1f).fillMaxWidth()) {
+        if (section == 0) {
         Column(
             Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 28.dp),
+                .padding(horizontal = 20.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             OrxLogo(size = 110.dp)
@@ -137,11 +149,19 @@ fun HomeScreen(
                 ),
             )
             Text(
+                text = stringResource(R.string.app_name_alt),
+                color = OrxCyan,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium,
+            )
+            Text(
                 text = stringResource(R.string.tagline),
                 color = OrxMuted,
                 fontSize = 14.sp,
                 textAlign = TextAlign.Center,
             )
+            Spacer(Modifier.height(10.dp))
+            OrnamentDivider()
 
             Spacer(Modifier.height(24.dp))
             StorageCard(storage)
@@ -267,27 +287,6 @@ fun HomeScreen(
                         )
                     }
                 }
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    TextButton(onClick = { showVt = true }) {
-                        Icon(Icons.Rounded.Settings, null, Modifier.size(16.dp))
-                        Spacer(Modifier.size(4.dp))
-                        Text(stringResource(R.string.vt_settings), fontSize = 12.sp)
-                    }
-                }
-                OutlinedButton(
-                    onClick = onScanFile,
-                    enabled = idle,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Icon(Icons.Rounded.AttachFile, null)
-                    Spacer(Modifier.size(8.dp))
-                    Text(stringResource(R.string.btn_scan_file))
-                }
             }
 
             Spacer(Modifier.height(12.dp))
@@ -327,19 +326,6 @@ fun HomeScreen(
                     Icon(Icons.Rounded.Stop, null)
                     Spacer(Modifier.size(8.dp))
                     Text(stringResource(R.string.btn_stop))
-                }
-            }
-
-            if (idle) {
-                Spacer(Modifier.height(12.dp))
-                OutlinedButton(
-                    onClick = { showPc = true },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Icon(Icons.Rounded.Computer, null)
-                    Spacer(Modifier.size(8.dp))
-                    Text(stringResource(R.string.pc_button))
                 }
             }
 
@@ -386,27 +372,6 @@ fun HomeScreen(
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
                 )
-            }
-
-            if (receivedApps.isNotEmpty()) {
-                Spacer(Modifier.height(20.dp))
-                Text(
-                    stringResource(R.string.received_apps_title),
-                    color = OrxMuted,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                receivedApps.forEach { group ->
-                    key(group.id) {
-                        ReceivedAppCard(
-                            group = group,
-                            rescanKey = vtKey,
-                            busy = state.transferring,
-                            scan = scanApp,
-                            onInstall = { onInstallApp(group) },
-                            onDelete = { onDeleteApp(group) },
-                        )
-                    }
-                }
             }
 
             if (history.isNotEmpty()) {
@@ -456,12 +421,158 @@ fun HomeScreen(
                 }
             }
         }
-        IconButton(
-            onClick = { showSettings = true },
-            modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
-        ) {
-            Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.settings_title), tint = OrxMuted)
+        } else if (section == 1) {
+            // ---------- Received apps ----------
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 20.dp),
+            ) {
+                Text(
+                    stringResource(R.string.received_apps_title),
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Spacer(Modifier.height(12.dp))
+                OutlinedButton(
+                    onClick = onScanFile,
+                    enabled = idle,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                ) {
+                    Icon(Icons.Rounded.AttachFile, null)
+                    Spacer(Modifier.size(8.dp))
+                    Text(stringResource(R.string.btn_scan_file))
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(onClick = { showVt = true }) {
+                        Icon(Icons.Rounded.Settings, null, Modifier.size(16.dp))
+                        Spacer(Modifier.size(4.dp))
+                        Text(stringResource(R.string.vt_settings), fontSize = 12.sp)
+                    }
+                }
+                if (receivedApps.isEmpty()) {
+                    Text(
+                        stringResource(R.string.received_empty),
+                        color = OrxMuted,
+                        fontSize = 14.sp,
+                        modifier = Modifier.padding(vertical = 24.dp),
+                    )
+                }
+                receivedApps.forEach { group ->
+                    key(group.id) {
+                        ReceivedAppCard(
+                            group = group,
+                            rescanKey = vtKey,
+                            busy = state.transferring,
+                            scan = scanApp,
+                            onInstall = { onInstallApp(group) },
+                            onDelete = { onDeleteApp(group) },
+                        )
+                    }
+                }
+            }
+        } else if (section == 2) {
+            // ---------- Computer ----------
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Spacer(Modifier.height(32.dp))
+                Icon(Icons.Rounded.Computer, null, tint = OrxCyan, modifier = Modifier.size(72.dp))
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    stringResource(R.string.pc_title),
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    stringResource(R.string.pc_intro),
+                    color = OrxMuted,
+                    fontSize = 14.sp,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    stringResource(R.string.pc_files_note),
+                    color = OrxMuted,
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(24.dp))
+                Button(
+                    onClick = { showPc = true },
+                    enabled = idle,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = OrxViolet, contentColor = Color.White),
+                ) { Text(stringResource(R.string.pc_start)) }
+            }
+        } else {
+            // ---------- Settings ----------
+            val ctx = LocalContext.current
+            SettingsContent(
+                language = language,
+                onLanguage = onLanguage,
+                canChangeLanguage = idle,
+                themeMode = themeMode,
+                onTheme = onTheme,
+                vtOn = vtKey.isNotBlank(),
+                onOpenVt = { showVt = true },
+                historyCount = history.size,
+                onClearHistory = onClearHistory,
+                versionName = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" },
+                onShowGuide = onShowGuide,
+            )
         }
+    }
+
+    // ---------- Bottom navigation ----------
+    NavigationBar(
+        containerColor = OrxSurface,
+        contentColor = OrxText,
+        windowInsets = WindowInsets(0, 0, 0, 0),
+    ) {
+        val items = listOf(
+            Icons.Rounded.Home to R.string.nav_home,
+            Icons.Rounded.Android to R.string.nav_apps,
+            Icons.Rounded.Computer to R.string.nav_computer,
+            Icons.Rounded.Settings to R.string.settings_title,
+        )
+        items.forEachIndexed { index, (icon, label) ->
+            NavigationBarItem(
+                selected = section == index,
+                onClick = { section = index },
+                icon = {
+                    if (index == 1 && receivedApps.isNotEmpty()) {
+                        BadgedBox(badge = { Badge { Text(receivedApps.size.toString()) } }) {
+                            Icon(icon, contentDescription = null)
+                        }
+                    } else {
+                        Icon(icon, contentDescription = null)
+                    }
+                },
+                label = { Text(stringResource(label), fontSize = 11.sp, maxLines = 1) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = Color.White,
+                    selectedTextColor = OrxCyan,
+                    indicatorColor = OrxViolet,
+                    unselectedIconColor = OrxMuted,
+                    unselectedTextColor = OrxMuted,
+                ),
+            )
+        }
+    }
     }
 
     if (showPc) {
@@ -469,27 +580,6 @@ fun HomeScreen(
             files = pickedFiles,
             onActivity = onPcActivity,
             onDismiss = { showPc = false },
-        )
-    }
-
-    if (showSettings) {
-        val ctx = LocalContext.current
-        SettingsDialog(
-            language = language,
-            onLanguage = onLanguage,
-            canChangeLanguage = idle,
-            themeMode = themeMode,
-            onTheme = onTheme,
-            vtOn = vtKey.isNotBlank(),
-            onOpenVt = { showVt = true },
-            historyCount = history.size,
-            onClearHistory = onClearHistory,
-            onShowGuide = {
-                showSettings = false
-                onShowGuide()
-            },
-            versionName = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" },
-            onDismiss = { showSettings = false },
         )
     }
 
@@ -661,5 +751,26 @@ private fun StatusBlock(state: NearbyManager.UiState) {
                 trackColor = OrxSurface,
             )
         }
+    }
+}
+
+
+/** A thin line, a small eight-point star, a thin line: a quiet Arabic-style divider. */
+@Composable
+private fun OrnamentDivider() {
+    Row(
+        Modifier.fillMaxWidth(0.55f),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(Modifier.weight(1f).height(1.dp).background(OrxMuted.copy(alpha = 0.35f)))
+        androidx.compose.foundation.Canvas(Modifier.size(14.dp)) {
+            val s = size.minDimension * 0.62f
+            val topLeft = androidx.compose.ui.geometry.Offset((size.width - s) / 2, (size.height - s) / 2)
+            val sq = androidx.compose.ui.geometry.Size(s, s)
+            drawRect(OrxCyan, topLeft, sq)
+            androidx.compose.ui.graphics.drawscope.rotate(45f) { drawRect(OrxCyan, topLeft, sq) }
+        }
+        Box(Modifier.weight(1f).height(1.dp).background(OrxMuted.copy(alpha = 0.35f)))
     }
 }

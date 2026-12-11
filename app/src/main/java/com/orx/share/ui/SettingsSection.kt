@@ -68,9 +68,9 @@ private fun ChoiceRow(label: String, selected: Boolean, enabled: Boolean = true,
     }
 }
 
-/** Full-screen settings: language, appearance, security, data and about. */
+/** The settings page: language, appearance, security, data and about. */
 @Composable
-fun SettingsDialog(
+fun SettingsContent(
     language: String,
     onLanguage: (String) -> Unit,
     canChangeLanguage: Boolean,
@@ -82,115 +82,109 @@ fun SettingsDialog(
     onClearHistory: () -> Unit,
     versionName: String,
     onShowGuide: () -> Unit,
-    onDismiss: () -> Unit,
 ) {
     val ctx = LocalContext.current
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(Modifier.fillMaxSize(), color = OrxBg, contentColor = OrxText) {
-            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-                Row(
-                    Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, null) }
-                    Text(
-                        stringResource(R.string.settings_title),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 20.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+                Text(
+                stringResource(R.string.settings_title),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+            )
+        }
 
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp)
-                ) {
-                    // ----- Language -----
-                    SectionTitle(stringResource(R.string.settings_language))
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
-                        listOf(
-                            "system" to stringResource(R.string.lang_system),
-                            "ar" to "العربية",
-                            "en" to "English",
-                            "fr" to "Français",
-                            "es" to "Español",
-                            "tr" to "Türkçe",
-                        ).forEach { (code, name) ->
-                            ChoiceRow(name, language == code, enabled = canChangeLanguage || language == code) {
-                                if (code != language) onLanguage(code)
-                            }
-                        }
+        Column(
+            Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp)
+        ) {
+            // ----- Language -----
+            SectionTitle(stringResource(R.string.settings_language))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+                listOf(
+                    "system" to stringResource(R.string.lang_system),
+                    "ar" to "العربية",
+                    "en" to "English",
+                    "fr" to "Français",
+                    "es" to "Español",
+                    "tr" to "Türkçe",
+                ).forEach { (code, name) ->
+                    ChoiceRow(name, language == code, enabled = canChangeLanguage || language == code) {
+                        if (code != language) onLanguage(code)
                     }
-                    Text(
-                        stringResource(
-                            if (canChangeLanguage) R.string.settings_language_note else R.string.settings_language_busy
-                        ),
-                        color = OrxMuted,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(start = 4.dp, top = 8.dp),
-                    )
-
-                    // ----- Appearance -----
-                    SectionTitle(stringResource(R.string.settings_theme))
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
-                        listOf(
-                            "system" to R.string.theme_system,
-                            "light" to R.string.theme_light,
-                            "dark" to R.string.theme_dark,
-                        ).forEach { (mode, label) ->
-                            ChoiceRow(stringResource(label), themeMode == mode) { onTheme(mode) }
-                        }
-                    }
-
-                    // ----- Security -----
-                    SectionTitle(stringResource(R.string.settings_security))
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
-                        ChoiceRow(
-                            stringResource(if (vtOn) R.string.settings_vt_on else R.string.settings_vt_off),
-                            selected = false,
-                            onClick = onOpenVt,
-                        )
-                    }
-
-                    // ----- Data -----
-                    SectionTitle(stringResource(R.string.settings_data))
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
-                        ChoiceRow(
-                            stringResource(R.string.settings_clear_history),
-                            selected = false,
-                            enabled = historyCount > 0,
-                            onClick = onClearHistory,
-                        )
-                    }
-                    Text(
-                        stringResource(R.string.settings_folder, ReceiveDirs.root(ctx).absolutePath),
-                        color = OrxMuted,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(start = 4.dp, top = 8.dp),
-                    )
-
-                    // ----- About -----
-                    SectionTitle(stringResource(R.string.settings_about))
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(OrxSurface)
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
-                        Text(stringResource(R.string.app_version, versionName), color = OrxMuted, fontSize = 13.sp)
-                        Text(stringResource(R.string.tagline), color = OrxMuted, fontSize = 13.sp)
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
-                        ChoiceRow(stringResource(R.string.settings_guide), selected = false, onClick = onShowGuide)
-                    }
-                    Spacer(Modifier.height(32.dp))
                 }
             }
+            Text(
+                stringResource(
+                    if (canChangeLanguage) R.string.settings_language_note else R.string.settings_language_busy
+                ),
+                color = OrxMuted,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+            )
+
+            // ----- Appearance -----
+            SectionTitle(stringResource(R.string.settings_theme))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+                listOf(
+                    "system" to R.string.theme_system,
+                    "light" to R.string.theme_light,
+                    "dark" to R.string.theme_dark,
+                ).forEach { (mode, label) ->
+                    ChoiceRow(stringResource(label), themeMode == mode) { onTheme(mode) }
+                }
+            }
+
+            // ----- Security -----
+            SectionTitle(stringResource(R.string.settings_security))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+                ChoiceRow(
+                    stringResource(if (vtOn) R.string.settings_vt_on else R.string.settings_vt_off),
+                    selected = false,
+                    onClick = onOpenVt,
+                )
+            }
+
+            // ----- Data -----
+            SectionTitle(stringResource(R.string.settings_data))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+                ChoiceRow(
+                    stringResource(R.string.settings_clear_history),
+                    selected = false,
+                    enabled = historyCount > 0,
+                    onClick = onClearHistory,
+                )
+            }
+            Text(
+                stringResource(R.string.settings_folder, ReceiveDirs.root(ctx).absolutePath),
+                color = OrxMuted,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+            )
+
+            // ----- About -----
+            SectionTitle(stringResource(R.string.settings_about))
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(OrxSurface)
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.app_version, versionName), color = OrxMuted, fontSize = 13.sp)
+                Text(stringResource(R.string.tagline), color = OrxMuted, fontSize = 13.sp)
+            }
+            Spacer(Modifier.height(8.dp))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+                ChoiceRow(stringResource(R.string.settings_guide), selected = false, onClick = onShowGuide)
+            }
+            Spacer(Modifier.height(32.dp))
         }
     }
 }

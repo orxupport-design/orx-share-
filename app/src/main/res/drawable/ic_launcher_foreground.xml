@@ -2,33 +2,41 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- orx logo: an X made of two crossing arrows (data flowing both ways) inside a ring -->
-    <path
-        android:pathData="M54,54m-26,0a26,26 0,1 1,52 0a26,26 0,1 1,-52 0"
-        android:strokeColor="#33FFFFFF"
-        android:strokeWidth="2" />
-    <path
-        android:pathData="M38,38 L70,70"
-        android:strokeColor="#00E5FF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M70,52 L70,70 L52,70"
-        android:strokeColor="#00E5FF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-    <path
-        android:pathData="M70,38 L38,70"
-        android:strokeColor="#7C4DFF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M52,38 L70,38 L70,56"
-        android:strokeColor="#7C4DFF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- tABADL logo: two arrows swapping (green goes one way, gold the other) around a small eight-point star -->
+    <group
+        android:scaleX="0.78"
+        android:scaleY="0.78"
+        android:pivotX="512"
+        android:pivotY="512">
+        <path
+            android:pathData="M236,478 C300,360 450,285 640,295 L640,205 L880,360 L640,515 L640,430 C480,420 340,430 236,478 Z"
+            android:fillColor="#22D3A5"
+            android:strokeColor="#22D3A5"
+            android:strokeWidth="18"
+            android:strokeLineJoin="round" />
+        <group
+            android:rotation="180"
+            android:pivotX="512"
+            android:pivotY="512">
+            <path
+                android:pathData="M236,478 C300,360 450,285 640,295 L640,205 L880,360 L640,515 L640,430 C480,420 340,430 236,478 Z"
+                android:fillColor="#EBB955"
+                android:strokeColor="#EBB955"
+                android:strokeWidth="18"
+                android:strokeLineJoin="round" />
+        </group>
+        <path
+            android:pathData="M486,486 L538,486 L538,538 L486,538 Z"
+            android:fillColor="#F6EFE0" />
+        <group
+            android:rotation="45"
+            android:pivotX="512"
+            android:pivotY="512">
+            <path
+                android:pathData="M486,486 L538,486 L538,538 L486,538 Z"
+                android:fillColor="#F6EFE0" />
+        </group>
+    </group>
 </vector>

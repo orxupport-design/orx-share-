@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">orx share</string>
+    <string name="app_name">tABADL</string>
     <string name="tagline">Comparte archivos grandes a toda velocidad</string>
     <string name="storage_title">Almacenamiento del teléfono</string>
     <string name="storage_free">%1$s libres</string>
@@ -67,7 +67,7 @@
     <string name="vt_error">VirusTotal: comprobación no disponible ahora</string>
     <string name="vt_bad_key">VirusTotal: la clave API fue rechazada</string>
 
-    <string name="allow_install_then_retry">Permite que orx share instale apps y pulsa Instalar de nuevo</string>
+    <string name="allow_install_then_retry">Permite que tABADL instale apps y pulsa Instalar de nuevo</string>
     <string name="install_done">Instalada correctamente</string>
     <string name="install_failed">Error de instalación: %1$s</string>
     <string name="btn_scan_file">Analizar un APK de este teléfono</string>
@@ -159,4 +159,9 @@
     <string name="onb_next">Siguiente</string>
     <string name="onb_start">Empezar</string>
     <string name="settings_guide">Mostrar la guía de bienvenida</string>
+    <string name="app_name_alt">تبادل</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_apps">Apps recibidas</string>
+    <string name="nav_computer">Ordenador</string>
+    <string name="received_empty">Aún no hay apps recibidas. Las apps enviadas desde otro teléfono aparecen aquí.</string>
 </resources>

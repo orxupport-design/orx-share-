@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">orx share</string>
+    <string name="app_name">tABADL</string>
     <string name="tagline">Büyük dosyaları şimşek hızıyla paylaşın</string>
     <string name="storage_title">Telefon depolama alanı</string>
     <string name="storage_free">%1$s boş</string>
@@ -67,7 +67,7 @@
     <string name="vt_error">VirusTotal: kontrol şu anda kullanılamıyor</string>
     <string name="vt_bad_key">VirusTotal: API anahtarı reddedildi</string>
 
-    <string name="allow_install_then_retry">orx share\'in uygulama yüklemesine izin verin, sonra tekrar Yükle\'ye basın</string>
+    <string name="allow_install_then_retry">tABADL\'in uygulama yüklemesine izin verin, sonra tekrar Yükle\'ye basın</string>
     <string name="install_done">Başarıyla yüklendi</string>
     <string name="install_failed">Yükleme başarısız: %1$s</string>
     <string name="btn_scan_file">Bu telefondaki bir APK\'yı tara</string>
@@ -159,4 +159,9 @@
     <string name="onb_next">İleri</string>
     <string name="onb_start">Başla</string>
     <string name="settings_guide">Karşılama rehberini göster</string>
+    <string name="app_name_alt">تبادل</string>
+    <string name="nav_home">Ana sayfa</string>
+    <string name="nav_apps">Alınan uygulamalar</string>
+    <string name="nav_computer">Bilgisayar</string>
+    <string name="received_empty">Henüz alınan uygulama yok. Başka telefondan gönderilen uygulamalar burada görünür.</string>
 </resources>

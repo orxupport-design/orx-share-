@@ -25,20 +25,22 @@ private class Palette(
     val cyan: Color,
 )
 
+// tABADL colors: deep night blue-green, emerald, and gold. (The names Cyan / Violet are old: Cyan is now the
+// gold accent and Violet the emerald main color.)
 private val DarkPalette = Palette(
-    bg = Color(0xFF0B1020),
-    surface = Color(0xFF141B33),
-    text = Color(0xFFE8ECFF),
-    muted = Color(0xFF8E98BD),
-    cyan = Color(0xFF00E5FF),
+    bg = Color(0xFF071824),
+    surface = Color(0xFF0F2B38),
+    text = Color(0xFFF3EEDF),
+    muted = Color(0xFF93AAB0),
+    cyan = Color(0xFFEBB955),
 )
 
 private val LightPalette = Palette(
-    bg = Color(0xFFF2F4FC),
+    bg = Color(0xFFF7F1E3),
     surface = Color(0xFFFFFFFF),
-    text = Color(0xFF10162E),
-    muted = Color(0xFF5A6488),
-    cyan = Color(0xFF00A8C6), // the bright cyan is hard to read on white
+    text = Color(0xFF12262E),
+    muted = Color(0xFF5C6F73),
+    cyan = Color(0xFF9A6A12), // a darker gold, so it is readable on the ivory background
 )
 
 /** The colors of the current theme. Reading them inside a composable makes it update when the theme changes. */
@@ -49,7 +51,7 @@ val OrxSurface: Color get() = current.surface
 val OrxText: Color get() = current.text
 val OrxMuted: Color get() = current.muted
 val OrxCyan: Color get() = current.cyan
-val OrxViolet = Color(0xFF7C4DFF)
+val OrxViolet = Color(0xFF0E8C72)
 
 private val DarkScheme = darkColorScheme(
     primary = OrxViolet,
@@ -57,7 +59,7 @@ private val DarkScheme = darkColorScheme(
     background = DarkPalette.bg,
     surface = DarkPalette.surface,
     onPrimary = Color.White,
-    onSecondary = Color(0xFF00232A),
+    onSecondary = Color(0xFF2B1D00),
     onBackground = DarkPalette.text,
     onSurface = DarkPalette.text,
 )

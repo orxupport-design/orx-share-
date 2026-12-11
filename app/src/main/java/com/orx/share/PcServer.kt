@@ -300,7 +300,7 @@ class PcServer(
             }
 
         private val PAGE = """<!doctype html><html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>orx share</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>tABADL</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#0B1020;color:#E8ECFF;margin:0;padding:24px;max-width:720px;margin:auto}
 h1{background:linear-gradient(90deg,#00E5FF,#7C4DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -312,7 +312,7 @@ a{color:#00E5FF}.row{display:flex;justify-content:space-between;gap:12px;padding
 .muted{color:#8E98BD;font-size:13px}#drop{border:2px dashed #2a3560;border-radius:16px;padding:24px;text-align:center}
 #drop.on{border-color:#00E5FF}
 </style></head><body>
-<h1>orx share</h1>
+<h1>tABADL</h1>
 <div id="login" class="card"><div>Enter the code shown on the phone / أدخل الرمز الظاهر على الهاتف</div>
 <p><input type="text" id="pin" inputmode="numeric" maxlength="8" autofocus> <button onclick="go()">OK</button></p>
 <div id="err" class="muted"></div></div>

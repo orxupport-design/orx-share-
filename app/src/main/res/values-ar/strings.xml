@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">orx share</string>
+    <string name="app_name">تبادل</string>
     <string name="tagline">شارك الملفات الكبيرة بسرعة فائقة</string>
     <string name="storage_title">مساحة الهاتف</string>
     <string name="storage_free">%1$s متبقية</string>
@@ -71,7 +71,7 @@
     <string name="vt_bad_key">VirusTotal: مفتاح API مرفوض</string>
 
     <!-- التثبيت -->
-    <string name="allow_install_then_retry">اسمح لـ orx share بتثبيت التطبيقات ثم اضغط تثبيت مرة أخرى</string>
+    <string name="allow_install_then_retry">اسمح لـ tABADL بتثبيت التطبيقات ثم اضغط تثبيت مرة أخرى</string>
     <string name="install_done">تم التثبيت بنجاح</string>
     <string name="install_failed">فشل التثبيت: %1$s</string>
     <string name="btn_scan_file">فحص ملف APK من الهاتف</string>
@@ -163,4 +163,9 @@
     <string name="onb_next">التالي</string>
     <string name="onb_start">ابدأ</string>
     <string name="settings_guide">عرض دليل الترحيب</string>
+    <string name="app_name_alt">tABADL</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_apps">التطبيقات المستلمة</string>
+    <string name="nav_computer">الكمبيوتر</string>
+    <string name="received_empty">لا توجد تطبيقات مستلمة بعد. التطبيقات المرسلة إليك من هاتف آخر تظهر هنا.</string>
 </resources>
