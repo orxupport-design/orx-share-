@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -29,6 +31,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Icon
@@ -84,16 +89,19 @@ fun BrowserSection() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            WebLogo(size = 36.dp)
-            Text(stringResource(R.string.browser_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+            WebLogo(size = 54.dp)
+            Column {
+                Text(stringResource(R.string.browser_title), fontSize = 22.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                Text(stringResource(R.string.tagline), fontSize = 12.sp, color = OrxMuted)
+            }
         }
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            TabChip(stringResource(R.string.browser_tab_web), tab == 0) { tab = 0 }
+            TabChip(Icons.Rounded.Public, stringResource(R.string.browser_tab_web), tab == 0) { tab = 0 }
             val dl = stringResource(R.string.browser_tab_downloads)
-            TabChip(if (activeCount > 0) "$dl ($activeCount)" else dl, tab == 1) { tab = 1 }
+            TabChip(Icons.Rounded.Download, if (activeCount > 0) "$dl ($activeCount)" else dl, tab == 1) { tab = 1 }
         }
         if (tab == 0) {
             WebPane(onDownloadStarted = { tab = 1 })
@@ -104,16 +112,17 @@ fun BrowserSection() {
 }
 
 @Composable
-private fun TabChip(text: String, selected: Boolean, onClick: () -> Unit) {
-    TextButton(
-        onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
+private fun TabChip(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .then(if (selected) Modifier.clip(RoundedCornerShape(24.dp)).background(OrxViolet) else Modifier.orxCard(24.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(
-            text,
-            color = if (selected) OrxCyan else OrxMuted,
-            fontSize = 14.sp,
-        )
+        Icon(icon, null, tint = if (selected) androidx.compose.ui.graphics.Color.White else OrxText, modifier = Modifier.size(18.dp))
+        Text(text, color = if (selected) androidx.compose.ui.graphics.Color.White else OrxText, fontSize = 14.sp)
     }
 }
 
@@ -122,7 +131,7 @@ private fun TabChip(text: String, selected: Boolean, onClick: () -> Unit) {
 private fun WebPane(onDownloadStarted: () -> Unit) {
     val ctx = LocalContext.current
     var urlText by remember { mutableStateOf(lastUrl.ifBlank { "https://duckduckgo.com" }) }
-    var progress by remember { mutableIntStateOf(0) }
+    var loadProgress by remember { mutableIntStateOf(0) }
     var loading by remember { mutableStateOf(false) }
     var canBack by remember { mutableStateOf(false) }
     var canForward by remember { mutableStateOf(false) }
@@ -171,7 +180,7 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onProgressChanged(view: WebView, newProgress: Int) {
-                    progress = newProgress
+                    loadProgress = newProgress
                 }
             }
             setDownloadListener { url, ua, cd, mime, _ ->
@@ -207,7 +216,7 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
 
     Column(Modifier.fillMaxSize()) {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).orxCard(18.dp).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = { web.goBack() }, enabled = canBack) {
@@ -223,27 +232,35 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
                 value = urlText,
                 onValueChange = { urlText = it },
                 singleLine = true,
-                modifier = Modifier.weight(1f),
+                shape = RoundedCornerShape(20.dp),
+                textStyle = androidx.compose.ui.text.TextStyle(fontSize = 14.sp),
+                leadingIcon = { Icon(Icons.Rounded.Lock, null, tint = OrxViolet, modifier = Modifier.size(18.dp)) },
+                modifier = Modifier.weight(1f).padding(vertical = 4.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
                 keyboardActions = KeyboardActions(onGo = { go() }),
             )
         }
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (adOn) androidx.compose.ui.graphics.Color(0x240E8C72) else androidx.compose.ui.graphics.Color(0x14808080))
+                .clickable { adOn = !adOn; adFlag.set(adOn) }
+                .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            IconButton(onClick = { adOn = !adOn; adFlag.set(adOn) }) {
-                Icon(Icons.Rounded.Shield, null, tint = if (adOn) OrxViolet else OrxMuted)
-            }
+            Icon(Icons.Rounded.Shield, null, tint = if (adOn) OrxViolet else OrxMuted, modifier = Modifier.size(22.dp))
             Text(
                 if (adOn) stringResource(R.string.browser_adblock_on, blocked) else stringResource(R.string.browser_adblock_off),
-                color = OrxMuted,
-                fontSize = 12.sp,
+                color = if (adOn) OrxViolet else OrxMuted,
+                fontSize = 13.sp,
             )
         }
         if (loading) {
             LinearProgressIndicator(
-                progress = { progress / 100f },
+                progress = { loadProgress / 100f },
                 modifier = Modifier.fillMaxWidth().height(3.dp),
                 color = OrxCyan,
                 trackColor = OrxSurface,
@@ -273,8 +290,7 @@ private fun DownloadsPane(items: List<DownloadItem>) {
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(OrxSurface)
+                    .orxCard(16.dp)
                     .padding(14.dp),
             ) {
                 Text(d.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 14.sp)

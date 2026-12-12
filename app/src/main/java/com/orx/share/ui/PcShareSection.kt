@@ -164,7 +164,7 @@ fun PcShareDialog(
                     } else {
                         Text(stringResource(R.string.pc_step_address), color = OrxMuted, fontSize = 14.sp)
                         Column(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface).padding(16.dp),
+                            Modifier.fillMaxWidth().orxCard(16.dp).padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             addresses.forEach {
@@ -177,14 +177,14 @@ fun PcShareDialog(
                             fontFamily = FontFamily.Monospace,
                             fontSize = 36.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface).padding(16.dp),
+                            modifier = Modifier.fillMaxWidth().orxCard(16.dp).padding(16.dp),
                         )
                         if (locked) Text(stringResource(R.string.pc_locked), color = Color(0xFFFF5252))
                         Text(stringResource(R.string.pc_warning), color = Color(0xFFFF8A3D), fontSize = 13.sp)
                         if (transfers.isNotEmpty()) {
                             Text(stringResource(R.string.pc_activity), color = OrxMuted, fontSize = 13.sp)
                             Column(
-                                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface).padding(12.dp),
+                                Modifier.fillMaxWidth().orxCard(16.dp).padding(12.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) { transfers.forEach { Text(it, fontSize = 13.sp, maxLines = 1) } }
                         }

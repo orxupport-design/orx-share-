@@ -161,7 +161,7 @@ fun SettingsContent(
         ) {
             // ----- Language -----
             SectionTitle(stringResource(R.string.settings_language))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+            Column(Modifier.fillMaxWidth().orxCard(16.dp)) {
                 listOf(
                     "system" to stringResource(R.string.lang_system),
                     "ar" to "العربية",
@@ -186,7 +186,7 @@ fun SettingsContent(
 
             // ----- Appearance -----
             SectionTitle(stringResource(R.string.settings_theme))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+            Column(Modifier.fillMaxWidth().orxCard(16.dp)) {
                 listOf(
                     "system" to R.string.theme_system,
                     "light" to R.string.theme_light,
@@ -198,7 +198,7 @@ fun SettingsContent(
 
             // ----- Security -----
             SectionTitle(stringResource(R.string.settings_security))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+            Column(Modifier.fillMaxWidth().orxCard(16.dp)) {
                 ChoiceRow(
                     stringResource(if (vtOn) R.string.settings_vt_on else R.string.settings_vt_off),
                     selected = false,
@@ -208,7 +208,7 @@ fun SettingsContent(
 
             // ----- This phone -----
             SectionTitle(stringResource(R.string.settings_device))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+            Column(Modifier.fillMaxWidth().orxCard(16.dp)) {
                 ChoiceRow(
                     stringResource(R.string.settings_device_name) + ":  " + deviceName.ifBlank { android.os.Build.MODEL ?: "" },
                     selected = false,
@@ -224,7 +224,7 @@ fun SettingsContent(
 
             // ----- Data -----
             SectionTitle(stringResource(R.string.settings_data))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+            Column(Modifier.fillMaxWidth().orxCard(16.dp)) {
                 ChoiceRow(
                     stringResource(R.string.settings_clear_history),
                     selected = false,
@@ -250,8 +250,7 @@ fun SettingsContent(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(OrxSurface)
+                    .orxCard(16.dp)
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -260,7 +259,7 @@ fun SettingsContent(
                 Text(stringResource(R.string.tagline), color = OrxMuted, fontSize = 13.sp)
             }
             Spacer(Modifier.height(8.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+            Column(Modifier.fillMaxWidth().orxCard(16.dp)) {
                 ChoiceRow(stringResource(R.string.settings_guide), selected = false, onClick = onShowGuide)
                 ChoiceRow(
                     stringResource(R.string.settings_share_app),

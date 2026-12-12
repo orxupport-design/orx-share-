@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Settings
@@ -131,7 +132,7 @@ fun HomeScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .background(OrxBg)
+            .orxBackdrop()
             .systemBarsPadding()
     ) {
     Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -215,8 +216,7 @@ fun HomeScreen(
                     Column(
                         Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(OrxSurface)
+                            .orxCard(16.dp)
                     ) {
                         pickedFiles.take(MAX_SHOWN_FILES).forEach { f ->
                             key(f.uri) {
@@ -273,8 +273,7 @@ fun HomeScreen(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(OrxSurface)
+                            .orxCard(16.dp)
                             .clickable(enabled = idle) { showPicker = true }
                             .padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -301,9 +300,24 @@ fun HomeScreen(
                     Button(
                         onClick = onSend,
                         enabled = selectedCount > 0,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(52.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(
+                                if (selectedCount > 0) {
+                                    Brush.horizontalGradient(listOf(Color(0xFF14A98A), Color(0xFF0B7A62)))
+                                } else {
+                                    Brush.horizontalGradient(listOf(Color(0x260E8C72), Color(0x260E8C72)))
+                                }
+                            ),
                         shape = RoundedCornerShape(16.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = OrxViolet),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.Transparent,
+                            contentColor = Color.White,
+                            disabledContainerColor = Color.Transparent,
+                            disabledContentColor = OrxMuted,
+                        ),
                     ) {
                         Icon(Icons.Rounded.Upload, null)
                         Spacer(Modifier.size(8.dp))
@@ -311,11 +325,15 @@ fun HomeScreen(
                     }
                     Button(
                         onClick = onReceive,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(52.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(Brush.horizontalGradient(listOf(Color(0xFFE3A72F), Color(0xFFB47A0C)))),
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = OrxCyan,
-                            contentColor = MaterialTheme.colorScheme.onSecondary,
+                            containerColor = Color.Transparent,
+                            contentColor = Color.White,
                         ),
                     ) {
                         Icon(Icons.Rounded.Download, null)
@@ -363,8 +381,7 @@ fun HomeScreen(
                         Modifier
                             .fillMaxWidth()
                             .padding(vertical = 4.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(OrxSurface)
+                            .orxCard(14.dp)
                             .clickable { onConnect(peer) }
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -405,8 +422,7 @@ fun HomeScreen(
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(OrxSurface)
+                        .orxCard(16.dp)
                 ) {
                     history.take(10).forEach { h ->
                         Row(
@@ -710,8 +726,7 @@ private fun TabSwitch(tab: Int, onTab: (Int) -> Unit, enabled: Boolean) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(OrxSurface)
+            .orxCard(14.dp)
             .padding(4.dp)
     ) {
         listOf(R.string.tab_files, R.string.tab_apps).forEachIndexed { index, label ->
@@ -742,8 +757,7 @@ private fun StorageCard(storage: StorageInfo) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(OrxSurface)
+            .orxCard(20.dp)
             .padding(18.dp)
     ) {
         Text(stringResource(R.string.storage_title), color = OrxMuted, fontSize = 13.sp)
@@ -795,11 +809,20 @@ private fun StatusBlock(state: NearbyManager.UiState) {
         state.phase == NearbyManager.Phase.DISCOVERING -> stringResource(R.string.status_discovering)
         else -> stringResource(R.string.status_idle)
     }
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text, fontWeight = FontWeight.Medium, color = OrxText)
+    val failedCard = if (state.failed) {
+        Modifier.clip(RoundedCornerShape(18.dp)).background(Color(0xFFFDE9E7)).padding(14.dp)
+    } else {
+        Modifier
+    }
+    Column(Modifier.fillMaxWidth().then(failedCard), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (state.failed) {
+            Icon(Icons.Rounded.ErrorOutline, null, tint = Color(0xFFD32F2F), modifier = Modifier.size(30.dp))
+            Spacer(Modifier.height(4.dp))
+        }
+        Text(text, fontWeight = FontWeight.Medium, color = if (state.failed) Color(0xFF7A1A14) else OrxText)
         state.error?.let {
             Spacer(Modifier.height(6.dp))
-            Text(it, color = OrxMuted, fontSize = 12.sp, textAlign = TextAlign.Center)
+            Text(it, color = if (state.failed) Color(0xFF8A4A45) else OrxMuted, fontSize = 12.sp, textAlign = TextAlign.Center)
             val hint = when {
                 "RADIO_ERROR" in it || "BLUETOOTH_ERROR" in it -> R.string.err_hint_radio
                 "MISSING_PERMISSION" in it -> R.string.err_hint_perm
@@ -809,7 +832,7 @@ private fun StatusBlock(state: NearbyManager.UiState) {
             }
             if (hint != null) {
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(hint), color = OrxText, fontSize = 13.sp, textAlign = TextAlign.Center)
+                Text(stringResource(hint), color = if (state.failed) Color(0xFF5A1A14) else OrxText, fontSize = 13.sp, textAlign = TextAlign.Center)
             }
         }
         if (state.transferring && state.speedBps > 0) {

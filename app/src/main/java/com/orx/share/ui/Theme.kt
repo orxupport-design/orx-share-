@@ -13,7 +13,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
@@ -36,7 +43,7 @@ private val DarkPalette = Palette(
 )
 
 private val LightPalette = Palette(
-    bg = Color(0xFFF7F1E3),
+    bg = Color(0xFFF3FAF6),
     surface = Color(0xFFFFFFFF),
     text = Color(0xFF12262E),
     muted = Color(0xFF5C6F73),
@@ -99,4 +106,22 @@ fun OrxTheme(mode: String = "system", content: @Composable () -> Unit) {
         // Surface sets the default text color; without it text can be unreadable on the background.
         Surface(modifier = Modifier.fillMaxSize(), color = OrxBg, contentColor = OrxText, content = content)
     }
+}
+
+/** A soft page background: mint at the top corner fading to a warm cream, like the design sheet. */
+fun Modifier.orxBackdrop(): Modifier = this.background(
+    if (current === LightPalette) {
+        Brush.verticalGradient(listOf(Color(0xFFE6F6EF), Color(0xFFF6FBF8), Color(0xFFFBF5E6)))
+    } else {
+        Brush.verticalGradient(listOf(Color(0xFF0B2530), Color(0xFF071824)))
+    }
+)
+
+/** A white rounded card with a soft shadow. */
+fun Modifier.orxCard(radius: Dp = 16.dp): Modifier {
+    val shape = RoundedCornerShape(radius)
+    return this
+        .shadow(6.dp, shape, clip = false, ambientColor = Color(0x330E8C72), spotColor = Color(0x330E8C72))
+        .clip(shape)
+        .background(OrxSurface)
 }

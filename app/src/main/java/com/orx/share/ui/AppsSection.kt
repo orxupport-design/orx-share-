@@ -435,8 +435,7 @@ fun ReceivedAppCard(
         Modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(OrxSurface)
+            .orxCard(18.dp)
             .padding(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
