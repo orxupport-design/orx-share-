@@ -171,4 +171,8 @@
     <string name="settings_delete_no">Cancelar</string>
     <string name="settings_share_app">Compartir tABADL con un amigo</string>
     <string name="settings_share_app_note">Envía el instalador por Bluetooth o una app de chat, para que tu amigo instale tABADL y luego reciba tus archivos rápido.</string>
+    <string name="settings_device">Este teléfono</string>
+    <string name="settings_device_name">Nombre del teléfono</string>
+    <string name="settings_name_save">Guardar</string>
+    <string name="settings_device_note">El nombre que ven otros teléfonos al encontrarte. Déjalo vacío para usar el modelo del teléfono.</string>
 </resources>

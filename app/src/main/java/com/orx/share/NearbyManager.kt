@@ -73,7 +73,8 @@ class NearbyManager(context: Context) {
     private val client = Nearby.getConnectionsClient(appContext)
     private val strategy = Strategy.P2P_POINT_TO_POINT
     private val serviceId = "com.orx.share.v1"
-    private val deviceName = Build.MODEL ?: "Android"
+    private val deviceName: String
+        get() = AppSettings.deviceName(appContext).ifBlank { Build.MODEL ?: "Android" }
     private val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val _state = MutableStateFlow(UiState())

@@ -171,4 +171,8 @@
     <string name="settings_delete_no">İptal</string>
     <string name="settings_share_app">tABADL\'ı bir arkadaşla paylaş</string>
     <string name="settings_share_app_note">Yükleyiciyi Bluetooth veya sohbet uygulaması ile gönderir; arkadaşınız tABADL\'ı kurup dosyalarınızı hızlıca alabilir.</string>
+    <string name="settings_device">Bu telefon</string>
+    <string name="settings_device_name">Telefon adı</string>
+    <string name="settings_name_save">Kaydet</string>
+    <string name="settings_device_note">Diğer telefonların sizi bulurken gördüğü ad. Telefon modelini kullanmak için boş bırakın.</string>
 </resources>

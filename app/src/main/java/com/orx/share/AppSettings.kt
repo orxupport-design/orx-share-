@@ -27,6 +27,13 @@ object AppSettings {
         sp(ctx).edit().putString("theme", mode).apply()
     }
 
+    /** The name other phones see when they find this one. Empty = the phone's model name. */
+    fun deviceName(ctx: Context): String = sp(ctx).getString("device_name", "") ?: ""
+
+    fun setDeviceName(ctx: Context, name: String) {
+        sp(ctx).edit().putString("device_name", name.trim().take(30)).apply()
+    }
+
     fun onboardingDone(ctx: Context): Boolean = sp(ctx).getBoolean("onboarding_done", false)
 
     fun setOnboardingDone(ctx: Context) {

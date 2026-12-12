@@ -175,4 +175,8 @@
     <string name="settings_delete_no">إلغاء</string>
     <string name="settings_share_app">شارك تبادل مع صديق</string>
     <string name="settings_share_app_note">يرسل ملف التثبيت عبر البلوتوث أو تطبيق محادثة، ليثبّت صديقك تبادل ثم يستقبل منك الملفات بسرعة.</string>
+    <string name="settings_device">هذا الهاتف</string>
+    <string name="settings_device_name">اسم الهاتف</string>
+    <string name="settings_name_save">حفظ</string>
+    <string name="settings_device_note">الاسم الذي تراه الهواتف الأخرى عند العثور عليك. اتركه فارغاً لاستخدام طراز الهاتف.</string>
 </resources>

@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -93,6 +94,33 @@ fun SettingsContent(
     val ctx = LocalContext.current
     var filesTick by remember { mutableStateOf(0) }
     var confirmDelete by remember { mutableStateOf(false) }
+    var deviceName by remember { mutableStateOf(com.orx.share.AppSettings.deviceName(ctx)) }
+    var editName by remember { mutableStateOf(false) }
+    var nameDraft by remember { mutableStateOf("") }
+    if (editName) {
+        AlertDialog(
+            onDismissRequest = { editName = false },
+            title = { Text(stringResource(R.string.settings_device_name)) },
+            text = {
+                OutlinedTextField(
+                    value = nameDraft,
+                    onValueChange = { nameDraft = it.take(30) },
+                    singleLine = true,
+                    placeholder = { Text(android.os.Build.MODEL ?: "") },
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    com.orx.share.AppSettings.setDeviceName(ctx, nameDraft)
+                    deviceName = com.orx.share.AppSettings.deviceName(ctx)
+                    editName = false
+                }) { Text(stringResource(R.string.settings_name_save)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { editName = false }) { Text(stringResource(R.string.settings_delete_no)) }
+            },
+        )
+    }
     val receivedBytes = remember(filesTick) {
         ReceiveDirs.root(ctx).listFiles()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
     }
@@ -177,6 +205,22 @@ fun SettingsContent(
                     onClick = onOpenVt,
                 )
             }
+
+            // ----- This phone -----
+            SectionTitle(stringResource(R.string.settings_device))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
+                ChoiceRow(
+                    stringResource(R.string.settings_device_name) + ":  " + deviceName.ifBlank { android.os.Build.MODEL ?: "" },
+                    selected = false,
+                    onClick = { nameDraft = deviceName; editName = true },
+                )
+            }
+            Text(
+                stringResource(R.string.settings_device_note),
+                color = OrxMuted,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+            )
 
             // ----- Data -----
             SectionTitle(stringResource(R.string.settings_data))
