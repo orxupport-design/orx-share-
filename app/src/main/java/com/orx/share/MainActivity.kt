@@ -43,6 +43,17 @@ class MainActivity : ComponentActivity() {
             var themeMode by remember { mutableStateOf(AppSettings.theme(applicationContext)) }
             OrxTheme(themeMode) {
                 val state by nearby.state.collectAsStateWithLifecycle()
+
+                // Keep the screen on while files are moving or two phones are connected,
+                // so the phone does not go to sleep and cut the transfer.
+                val keepAwake = state.transferring || state.phase == NearbyManager.Phase.CONNECTED
+                LaunchedEffect(keepAwake) {
+                    if (keepAwake) {
+                        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    } else {
+                        window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    }
+                }
                 val scope = rememberCoroutineScope()
 
                 var tab by remember { mutableIntStateOf(0) } // 0 = files, 1 = apps
