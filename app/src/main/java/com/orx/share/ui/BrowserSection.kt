@@ -1,0 +1,330 @@
+package com.orx.share.ui
+
+import android.annotation.SuppressLint
+import android.graphics.Bitmap
+import android.text.format.Formatter
+import android.webkit.CookieManager
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.orx.share.AdBlock
+import com.orx.share.DlStatus
+import com.orx.share.DownloadItem
+import com.orx.share.Downloads
+import com.orx.share.R
+import java.io.ByteArrayInputStream
+import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
+
+private var lastUrl: String = ""
+
+/** The in-app browser: ad blocking plus downloads that can continue after a lost connection. */
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+fun BrowserSection() {
+    val ctx = LocalContext.current
+    remember { Downloads.init(ctx) }
+    val downloads by Downloads.items.collectAsStateWithLifecycle()
+    var tab by rememberSaveable { mutableIntStateOf(0) } // 0 web, 1 downloads
+    val activeCount = downloads.count { it.status != DlStatus.DONE }
+
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            TabChip(stringResource(R.string.browser_tab_web), tab == 0) { tab = 0 }
+            val dl = stringResource(R.string.browser_tab_downloads)
+            TabChip(if (activeCount > 0) "$dl ($activeCount)" else dl, tab == 1) { tab = 1 }
+        }
+        if (tab == 0) {
+            WebPane(onDownloadStarted = { tab = 1 })
+        } else {
+            DownloadsPane(downloads)
+        }
+    }
+}
+
+@Composable
+private fun TabChip(text: String, selected: Boolean, onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(12.dp),
+    ) {
+        Text(
+            text,
+            color = if (selected) OrxCyan else OrxMuted,
+            fontSize = 14.sp,
+        )
+    }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun WebPane(onDownloadStarted: () -> Unit) {
+    val ctx = LocalContext.current
+    var urlText by remember { mutableStateOf(lastUrl.ifBlank { "https://duckduckgo.com" }) }
+    var progress by remember { mutableIntStateOf(0) }
+    var loading by remember { mutableStateOf(false) }
+    var canBack by remember { mutableStateOf(false) }
+    var canForward by remember { mutableStateOf(false) }
+    var blocked by remember { mutableIntStateOf(0) }
+    var adOn by remember { mutableStateOf(true) }
+    val adFlag = remember { AtomicBoolean(true) }
+
+    val web = remember {
+        WebView(ctx).apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
+            settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            settings.setSupportZoom(true)
+            settings.builtInZoomControls = true
+            settings.displayZoomControls = false
+            webViewClient = object : WebViewClient() {
+                override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                    if (adFlag.get() && !request.isForMainFrame && AdBlock.isBlocked(request.url.host)) {
+                        view.post { blocked++ }
+                        return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+                    }
+                    return null
+                }
+
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    val s = request.url.scheme
+                    return !(s == "http" || s == "https") // never open other kinds of links (intent:, file:, ...)
+                }
+
+                override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
+                    loading = true
+                    if (url != null) urlText = url
+                }
+
+                override fun onPageFinished(view: WebView, url: String?) {
+                    loading = false
+                    if (url != null) {
+                        urlText = url
+                        lastUrl = url
+                    }
+                    canBack = view.canGoBack()
+                    canForward = view.canGoForward()
+                }
+            }
+            webChromeClient = object : WebChromeClient() {
+                override fun onProgressChanged(view: WebView, newProgress: Int) {
+                    progress = newProgress
+                }
+            }
+            setDownloadListener { url, ua, cd, mime, _ ->
+                val cookie = CookieManager.getInstance().getCookie(url) ?: ""
+                if (Downloads.start(url, ua ?: "", cookie, cd, mime)) {
+                    Toast.makeText(ctx, ctx.getString(R.string.browser_download_started), Toast.LENGTH_SHORT).show()
+                    onDownloadStarted()
+                } else {
+                    Toast.makeText(ctx, ctx.getString(R.string.browser_download_unsupported), Toast.LENGTH_SHORT).show()
+                }
+            }
+            loadUrl(urlText)
+        }
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            web.stopLoading()
+            web.destroy()
+        }
+    }
+    BackHandler(enabled = canBack) { web.goBack() }
+
+    fun go() {
+        val t = urlText.trim()
+        if (t.isEmpty()) return
+        val target = when {
+            t.startsWith("http://") || t.startsWith("https://") -> t
+            t.contains('.') && !t.contains(' ') -> "https://$t"
+            else -> "https://duckduckgo.com/?q=" + java.net.URLEncoder.encode(t, "UTF-8")
+        }
+        web.loadUrl(target)
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = { web.goBack() }, enabled = canBack) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = if (canBack) OrxText else OrxMuted)
+            }
+            IconButton(onClick = { web.goForward() }, enabled = canForward) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, tint = if (canForward) OrxText else OrxMuted)
+            }
+            IconButton(onClick = { if (loading) web.stopLoading() else web.reload() }) {
+                Icon(Icons.Rounded.Refresh, null, tint = OrxText)
+            }
+            OutlinedTextField(
+                value = urlText,
+                onValueChange = { urlText = it },
+                singleLine = true,
+                modifier = Modifier.weight(1f),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+                keyboardActions = KeyboardActions(onGo = { go() }),
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = { adOn = !adOn; adFlag.set(adOn) }) {
+                Icon(Icons.Rounded.Shield, null, tint = if (adOn) OrxViolet else OrxMuted)
+            }
+            Text(
+                if (adOn) stringResource(R.string.browser_adblock_on, blocked) else stringResource(R.string.browser_adblock_off),
+                color = OrxMuted,
+                fontSize = 12.sp,
+            )
+        }
+        if (loading) {
+            LinearProgressIndicator(
+                progress = { progress / 100f },
+                modifier = Modifier.fillMaxWidth().height(3.dp),
+                color = OrxCyan,
+                trackColor = OrxSurface,
+            )
+        } else {
+            Spacer(Modifier.height(3.dp))
+        }
+        AndroidView(factory = { web }, modifier = Modifier.weight(1f).fillMaxWidth())
+    }
+}
+
+@Composable
+private fun DownloadsPane(items: List<DownloadItem>) {
+    val ctx = LocalContext.current
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(stringResource(R.string.browser_downloads_note), color = OrxMuted, fontSize = 12.sp)
+        if (items.isEmpty()) {
+            Text(stringResource(R.string.browser_downloads_empty), color = OrxMuted)
+        }
+        items.forEach { d ->
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(OrxSurface)
+                    .padding(14.dp),
+            ) {
+                Text(d.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 14.sp)
+                Spacer(Modifier.height(6.dp))
+                if (d.status != DlStatus.DONE && d.total > 0) {
+                    LinearProgressIndicator(
+                        progress = { (d.done.toFloat() / d.total).coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+                        color = OrxCyan,
+                        trackColor = OrxBg,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                }
+                val sizeText = if (d.total > 0) {
+                    Formatter.formatFileSize(ctx, d.done) + " / " + Formatter.formatFileSize(ctx, d.total)
+                } else {
+                    Formatter.formatFileSize(ctx, d.done)
+                }
+                val statusText = when (d.status) {
+                    DlStatus.RUNNING -> if (d.error != null) stringResource(R.string.dl_retrying) else stringResource(R.string.dl_running)
+                    DlStatus.PAUSED -> stringResource(R.string.dl_paused)
+                    DlStatus.DONE -> stringResource(R.string.dl_done)
+                    DlStatus.FAILED -> stringResource(R.string.dl_failed)
+                }
+                Text("$statusText  •  $sizeText", color = OrxMuted, fontSize = 12.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    when (d.status) {
+                        DlStatus.RUNNING -> TextButton(onClick = { Downloads.pause(d.id) }) { Text(stringResource(R.string.dl_pause)) }
+                        DlStatus.PAUSED, DlStatus.FAILED ->
+                            TextButton(onClick = { Downloads.resume(d.id) }) { Text(stringResource(R.string.dl_resume)) }
+                        DlStatus.DONE -> TextButton(onClick = {
+                            if (!openDownloaded(ctx, d.path)) {
+                                Toast.makeText(ctx, ctx.getString(R.string.open_failed), Toast.LENGTH_SHORT).show()
+                            }
+                        }) { Text(stringResource(R.string.dl_open)) }
+                    }
+                    TextButton(onClick = { Downloads.delete(d.id) }) { Text(stringResource(R.string.settings_delete_yes)) }
+                }
+            }
+        }
+    }
+}
+
+private fun openDownloaded(ctx: android.content.Context, path: String): Boolean =
+    try {
+        val f = File(path)
+        if (!f.exists()) {
+            false
+        } else {
+            val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
+            val mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(f.extension.lowercase()) ?: "*/*"
+            ctx.startActivity(
+                android.content.Intent(android.content.Intent.ACTION_VIEW)
+                    .setDataAndType(uri, mime)
+                    .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            )
+            true
+        }
+    } catch (e: Exception) {
+        false
+    }

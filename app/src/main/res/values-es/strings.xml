@@ -183,4 +183,21 @@
     <string name="text_copy">Copiar</string>
     <string name="text_close">Cerrar</string>
     <string name="text_copied">Copiado</string>
+    <string name="nav_browser">Navegador</string>
+    <string name="browser_tab_web">Web</string>
+    <string name="browser_tab_downloads">Descargas</string>
+    <string name="browser_download_started">Descarga iniciada</string>
+    <string name="browser_download_unsupported">Este tipo de descarga no es compatible</string>
+    <string name="browser_adblock_on">Bloqueador de anuncios: activo (%1$d bloqueados)</string>
+    <string name="browser_adblock_off">Bloqueador de anuncios: desactivado</string>
+    <string name="browser_downloads_note">Las descargas continúan donde se quedaron si se corta la conexión. Mantén la app abierta. Si se detuvo, pulsa Reanudar.</string>
+    <string name="browser_downloads_empty">Aún no hay descargas. Abre un sitio web y pulsa un enlace de descarga.</string>
+    <string name="dl_retrying">Reconectando…</string>
+    <string name="dl_running">Descargando</string>
+    <string name="dl_paused">En pausa</string>
+    <string name="dl_done">Listo</string>
+    <string name="dl_failed">Falló</string>
+    <string name="dl_pause">Pausar</string>
+    <string name="dl_resume">Reanudar</string>
+    <string name="dl_open">Abrir</string>
 </resources>

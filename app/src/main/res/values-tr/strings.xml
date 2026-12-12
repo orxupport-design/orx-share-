@@ -183,4 +183,21 @@
     <string name="text_copy">Kopyala</string>
     <string name="text_close">Kapat</string>
     <string name="text_copied">Kopyalandı</string>
+    <string name="nav_browser">Tarayıcı</string>
+    <string name="browser_tab_web">Web</string>
+    <string name="browser_tab_downloads">İndirmeler</string>
+    <string name="browser_download_started">İndirme başladı</string>
+    <string name="browser_download_unsupported">Bu tür indirme desteklenmiyor</string>
+    <string name="browser_adblock_on">Reklam engelleyici: açık (%1$d engellendi)</string>
+    <string name="browser_adblock_off">Reklam engelleyici: kapalı</string>
+    <string name="browser_downloads_note">Bağlantı kesilirse indirme kaldığı yerden devam eder. İndirirken uygulamayı açık tutun. Durduysa Devam\'a basın.</string>
+    <string name="browser_downloads_empty">Henüz indirme yok. Bir web sitesi açıp indirme bağlantısına dokunun.</string>
+    <string name="dl_retrying">Yeniden bağlanıyor…</string>
+    <string name="dl_running">İndiriliyor</string>
+    <string name="dl_paused">Duraklatıldı</string>
+    <string name="dl_done">Bitti</string>
+    <string name="dl_failed">Başarısız</string>
+    <string name="dl_pause">Duraklat</string>
+    <string name="dl_resume">Devam</string>
+    <string name="dl_open">Aç</string>
 </resources>

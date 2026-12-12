@@ -187,4 +187,21 @@
     <string name="text_copy">Copy</string>
     <string name="text_close">Close</string>
     <string name="text_copied">Copied</string>
+    <string name="nav_browser">Browser</string>
+    <string name="browser_tab_web">Web</string>
+    <string name="browser_tab_downloads">Downloads</string>
+    <string name="browser_download_started">Download started</string>
+    <string name="browser_download_unsupported">This kind of download is not supported</string>
+    <string name="browser_adblock_on">Ad blocker: on (%1$d blocked)</string>
+    <string name="browser_adblock_off">Ad blocker: off</string>
+    <string name="browser_downloads_note">Downloads continue where they stopped if the connection drops. Keep the app open while downloading. If it stopped, tap Resume.</string>
+    <string name="browser_downloads_empty">No downloads yet. Open a website and tap a download link.</string>
+    <string name="dl_retrying">Reconnecting…</string>
+    <string name="dl_running">Downloading</string>
+    <string name="dl_paused">Paused</string>
+    <string name="dl_done">Done</string>
+    <string name="dl_failed">Failed</string>
+    <string name="dl_pause">Pause</string>
+    <string name="dl_resume">Resume</string>
+    <string name="dl_open">Open</string>
 </resources>

@@ -183,4 +183,21 @@
     <string name="text_copy">Copier</string>
     <string name="text_close">Fermer</string>
     <string name="text_copied">Copié</string>
+    <string name="nav_browser">Navigateur</string>
+    <string name="browser_tab_web">Web</string>
+    <string name="browser_tab_downloads">Téléchargements</string>
+    <string name="browser_download_started">Téléchargement démarré</string>
+    <string name="browser_download_unsupported">Ce type de téléchargement n\'est pas pris en charge</string>
+    <string name="browser_adblock_on">Bloqueur de pub : activé (%1$d bloqués)</string>
+    <string name="browser_adblock_off">Bloqueur de pub : désactivé</string>
+    <string name="browser_downloads_note">Les téléchargements reprennent là où ils se sont arrêtés si la connexion coupe. Gardez l\'appli ouverte. S\'il s\'est arrêté, appuyez sur Reprendre.</string>
+    <string name="browser_downloads_empty">Aucun téléchargement. Ouvrez un site et appuyez sur un lien de téléchargement.</string>
+    <string name="dl_retrying">Reconnexion…</string>
+    <string name="dl_running">Téléchargement</string>
+    <string name="dl_paused">En pause</string>
+    <string name="dl_done">Terminé</string>
+    <string name="dl_failed">Échec</string>
+    <string name="dl_pause">Pause</string>
+    <string name="dl_resume">Reprendre</string>
+    <string name="dl_open">Ouvrir</string>
 </resources>

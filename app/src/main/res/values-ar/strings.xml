@@ -187,4 +187,21 @@
     <string name="text_copy">نسخ</string>
     <string name="text_close">إغلاق</string>
     <string name="text_copied">تم النسخ</string>
+    <string name="nav_browser">المتصفح</string>
+    <string name="browser_tab_web">الويب</string>
+    <string name="browser_tab_downloads">التنزيلات</string>
+    <string name="browser_download_started">بدأ التنزيل</string>
+    <string name="browser_download_unsupported">هذا النوع من التنزيل غير مدعوم</string>
+    <string name="browser_adblock_on">مانع الإعلانات: يعمل (تم حظر %1$d)</string>
+    <string name="browser_adblock_off">مانع الإعلانات: متوقف</string>
+    <string name="browser_downloads_note">إذا انقطع الاتصال يكمل التنزيل من حيث توقف. أبقِ التطبيق مفتوحاً أثناء التنزيل، وإن توقف اضغط استئناف.</string>
+    <string name="browser_downloads_empty">لا توجد تنزيلات بعد. افتح موقعاً واضغط على رابط تنزيل.</string>
+    <string name="dl_retrying">جارٍ إعادة الاتصال…</string>
+    <string name="dl_running">جارٍ التنزيل</string>
+    <string name="dl_paused">متوقف مؤقتاً</string>
+    <string name="dl_done">اكتمل</string>
+    <string name="dl_failed">فشل</string>
+    <string name="dl_pause">إيقاف مؤقت</string>
+    <string name="dl_resume">استئناف</string>
+    <string name="dl_open">فتح</string>
 </resources>

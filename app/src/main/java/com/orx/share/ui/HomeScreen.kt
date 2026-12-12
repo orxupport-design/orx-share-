@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Upload
@@ -125,7 +126,7 @@ fun HomeScreen(
     var showPc by remember { mutableStateOf(false) }
     var showTextDialog by remember { mutableStateOf(false) }
     var textDraft by remember { mutableStateOf("") }
-    var section by rememberSaveable { mutableIntStateOf(0) } // 0 home, 1 received apps, 2 computer, 3 settings
+    var section by rememberSaveable { mutableIntStateOf(0) } // 0 home, 1 received apps, 2 computer, 3 browser, 4 settings
 
     Column(
         Modifier
@@ -541,8 +542,11 @@ fun HomeScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = OrxViolet, contentColor = Color.White),
                 ) { Text(stringResource(R.string.pc_start)) }
             }
+        } else if (section == 3) {
+            // ---------- Browser ----------
+            BrowserSection()
         } else {
-            // ---------- Settings ----------
+            // ---------- Settings (section 4) ----------
             val ctx = LocalContext.current
             SettingsContent(
                 language = language,
@@ -570,6 +574,7 @@ fun HomeScreen(
             Icons.Rounded.Home to R.string.nav_home,
             Icons.Rounded.Android to R.string.nav_apps,
             Icons.Rounded.Computer to R.string.nav_computer,
+            Icons.Rounded.Public to R.string.nav_browser,
             Icons.Rounded.Settings to R.string.settings_title,
         )
         items.forEachIndexed { index, (icon, label) ->
