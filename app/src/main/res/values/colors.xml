@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="orx_bg">#F7F1E3</color>
+    <color name="orx_bg">#E6F6EF</color>
     <color name="orx_violet">#0E8C72</color>
     <color name="orx_cyan">#EBB955</color>
     <color name="orx_icon_bg">#0B2530</color>
+    <color name="orx_surface">#FFFFFF</color>
 </resources>

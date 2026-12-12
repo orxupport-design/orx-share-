@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Public
@@ -155,12 +156,16 @@ fun HomeScreen(
                     letterSpacing = 1.sp,
                 ),
             )
-            Text(
-                text = stringResource(R.string.app_name_alt),
-                color = OrxCyan,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.size(width = 36.dp, height = 2.dp).background(OrxCyan.copy(alpha = 0.7f)))
+                Text(
+                    text = stringResource(R.string.app_name_alt),
+                    color = OrxCyan,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Box(Modifier.size(width = 36.dp, height = 2.dp).background(OrxCyan.copy(alpha = 0.7f)))
+            }
             Text(
                 text = stringResource(R.string.tagline),
                 color = OrxMuted,
@@ -740,11 +745,19 @@ private fun TabSwitch(tab: Int, onTab: (Int) -> Unit, enabled: Boolean) {
                     .padding(vertical = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    stringResource(label),
-                    fontWeight = FontWeight.Medium,
-                    color = if (selected) Color.White else OrxMuted,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(
+                        if (index == 0) Icons.Rounded.Folder else Icons.Rounded.Apps,
+                        null,
+                        tint = if (selected) Color.White else OrxMuted,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Text(
+                        stringResource(label),
+                        fontWeight = FontWeight.Medium,
+                        color = if (selected) Color.White else OrxMuted,
+                    )
+                }
             }
         }
     }
