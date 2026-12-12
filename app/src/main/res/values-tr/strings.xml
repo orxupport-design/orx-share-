@@ -201,4 +201,8 @@
     <string name="dl_resume">Devam</string>
     <string name="dl_open">Aç</string>
     <string name="browser_title">Tabadl Web</string>
+    <string name="err_hint_radio">İki telefonda da Bluetooth, Wi-Fi ve Konum\'u açın (uçak modu ve erişim noktasını kapatın), sonra Durdur\'a basıp tekrar deneyin.</string>
+    <string name="err_hint_perm">Ayarlardan bu uygulamaya Yakındaki cihazlar ve Konum izinlerini verin, sonra tekrar deneyin.</string>
+    <string name="err_hint_lost">Diğer telefonla bağlantı koptu. Telefonları yaklaştırıp tekrar deneyin.</string>
+    <string name="err_hint_rejected">Diğer telefon bağlantıyı reddetti. Eşleştirme kodunun aynı olduğunu kontrol edip tekrar deneyin.</string>
 </resources>

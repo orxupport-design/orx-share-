@@ -800,6 +800,17 @@ private fun StatusBlock(state: NearbyManager.UiState) {
         state.error?.let {
             Spacer(Modifier.height(6.dp))
             Text(it, color = OrxMuted, fontSize = 12.sp, textAlign = TextAlign.Center)
+            val hint = when {
+                "RADIO_ERROR" in it || "BLUETOOTH_ERROR" in it -> R.string.err_hint_radio
+                "MISSING_PERMISSION" in it -> R.string.err_hint_perm
+                "ENDPOINT_IO_ERROR" in it || "NOT_CONNECTED" in it || "ENDPOINT_UNKNOWN" in it -> R.string.err_hint_lost
+                "REJECTED" in it -> R.string.err_hint_rejected
+                else -> null
+            }
+            if (hint != null) {
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(hint), color = OrxText, fontSize = 13.sp, textAlign = TextAlign.Center)
+            }
         }
         if (state.transferring && state.speedBps > 0) {
             val ctx = LocalContext.current

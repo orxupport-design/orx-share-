@@ -205,4 +205,8 @@
     <string name="dl_resume">Resume</string>
     <string name="dl_open">Open</string>
     <string name="browser_title">Tabadl Web</string>
+    <string name="err_hint_radio">Turn on Bluetooth, Wi-Fi and Location on both phones (turn off Airplane mode and Hotspot), then Stop and try again.</string>
+    <string name="err_hint_perm">Allow the Nearby devices and Location permissions for this app in the phone settings, then try again.</string>
+    <string name="err_hint_lost">The connection to the other phone was lost. Keep the phones close together and try again.</string>
+    <string name="err_hint_rejected">The other phone declined the connection. Check the pairing code matches and try again.</string>
 </resources>

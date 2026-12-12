@@ -201,4 +201,8 @@
     <string name="dl_resume">Reprendre</string>
     <string name="dl_open">Ouvrir</string>
     <string name="browser_title">Tabadl Web</string>
+    <string name="err_hint_radio">Activez Bluetooth, Wi-Fi et la localisation sur les deux téléphones (désactivez le mode avion et le point d\'accès), puis appuyez sur Arrêter et réessayez.</string>
+    <string name="err_hint_perm">Autorisez les permissions Appareils à proximité et Localisation pour cette appli dans les réglages, puis réessayez.</string>
+    <string name="err_hint_lost">La connexion avec l\'autre téléphone a été perdue. Rapprochez les téléphones et réessayez.</string>
+    <string name="err_hint_rejected">L\'autre téléphone a refusé la connexion. Vérifiez que le code d\'appairage correspond et réessayez.</string>
 </resources>

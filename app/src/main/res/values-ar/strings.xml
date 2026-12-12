@@ -205,4 +205,8 @@
     <string name="dl_resume">استئناف</string>
     <string name="dl_open">فتح</string>
     <string name="browser_title">تبادل ويب</string>
+    <string name="err_hint_radio">شغّل البلوتوث والواي فاي والموقع في الهاتفين (وأغلق وضع الطيران ونقطة الاتصال)، ثم اضغط إيقاف وأعد المحاولة.</string>
+    <string name="err_hint_perm">اسمح لهذا التطبيق بإذني الأجهزة القريبة والموقع من إعدادات الهاتف ثم أعد المحاولة.</string>
+    <string name="err_hint_lost">انقطع الاتصال بالهاتف الآخر. قرّب الهاتفين من بعض وأعد المحاولة.</string>
+    <string name="err_hint_rejected">رفض الهاتف الآخر الاتصال. تأكد أن رمز الاقتران متطابق وأعد المحاولة.</string>
 </resources>
