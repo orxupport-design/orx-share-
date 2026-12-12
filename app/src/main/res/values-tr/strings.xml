@@ -183,7 +183,7 @@
     <string name="text_copy">Kopyala</string>
     <string name="text_close">Kapat</string>
     <string name="text_copied">Kopyalandı</string>
-    <string name="nav_browser">Tarayıcı</string>
+    <string name="nav_browser">Web</string>
     <string name="browser_tab_web">Web</string>
     <string name="browser_tab_downloads">İndirmeler</string>
     <string name="browser_download_started">İndirme başladı</string>
@@ -200,4 +200,5 @@
     <string name="dl_pause">Duraklat</string>
     <string name="dl_resume">Devam</string>
     <string name="dl_open">Aç</string>
+    <string name="browser_title">Tabadl Web</string>
 </resources>

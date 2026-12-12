@@ -187,7 +187,7 @@
     <string name="text_copy">Copy</string>
     <string name="text_close">Close</string>
     <string name="text_copied">Copied</string>
-    <string name="nav_browser">Browser</string>
+    <string name="nav_browser">Web</string>
     <string name="browser_tab_web">Web</string>
     <string name="browser_tab_downloads">Downloads</string>
     <string name="browser_download_started">Download started</string>
@@ -204,4 +204,5 @@
     <string name="dl_pause">Pause</string>
     <string name="dl_resume">Resume</string>
     <string name="dl_open">Open</string>
+    <string name="browser_title">Tabadl Web</string>
 </resources>

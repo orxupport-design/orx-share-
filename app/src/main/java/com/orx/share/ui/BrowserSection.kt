@@ -80,7 +80,15 @@ fun BrowserSection() {
 
     Column(Modifier.fillMaxSize()) {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            WebLogo(size = 36.dp)
+            Text(stringResource(R.string.browser_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             TabChip(stringResource(R.string.browser_tab_web), tab == 0) { tab = 0 }

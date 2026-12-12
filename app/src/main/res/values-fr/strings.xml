@@ -183,7 +183,7 @@
     <string name="text_copy">Copier</string>
     <string name="text_close">Fermer</string>
     <string name="text_copied">Copié</string>
-    <string name="nav_browser">Navigateur</string>
+    <string name="nav_browser">Web</string>
     <string name="browser_tab_web">Web</string>
     <string name="browser_tab_downloads">Téléchargements</string>
     <string name="browser_download_started">Téléchargement démarré</string>
@@ -200,4 +200,5 @@
     <string name="dl_pause">Pause</string>
     <string name="dl_resume">Reprendre</string>
     <string name="dl_open">Ouvrir</string>
+    <string name="browser_title">Tabadl Web</string>
 </resources>

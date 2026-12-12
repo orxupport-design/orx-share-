@@ -187,7 +187,7 @@
     <string name="text_copy">نسخ</string>
     <string name="text_close">إغلاق</string>
     <string name="text_copied">تم النسخ</string>
-    <string name="nav_browser">المتصفح</string>
+    <string name="nav_browser">الويب</string>
     <string name="browser_tab_web">الويب</string>
     <string name="browser_tab_downloads">التنزيلات</string>
     <string name="browser_download_started">بدأ التنزيل</string>
@@ -204,4 +204,5 @@
     <string name="dl_pause">إيقاف مؤقت</string>
     <string name="dl_resume">استئناف</string>
     <string name="dl_open">فتح</string>
+    <string name="browser_title">تبادل ويب</string>
 </resources>
