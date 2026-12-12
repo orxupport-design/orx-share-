@@ -20,6 +20,8 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Only used for the optional VirusTotal check (sends a file fingerprint, never the file) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- A short buzz when a transfer finishes -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Lets the app see the apps that have a launcher icon, so the user can pick which to share -->
     <queries>

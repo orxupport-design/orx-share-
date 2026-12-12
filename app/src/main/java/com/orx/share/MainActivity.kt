@@ -46,6 +46,17 @@ class MainActivity : ComponentActivity() {
 
                 // Keep the screen on while files are moving or two phones are connected,
                 // so the phone does not go to sleep and cut the transfer.
+                // A short buzz when a transfer finishes, so you notice without looking at the screen.
+                LaunchedEffect(state.done) {
+                    if (state.done) {
+                        try {
+                            val vib = getSystemService(android.os.Vibrator::class.java)
+                            vib?.vibrate(android.os.VibrationEffect.createOneShot(250, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
+                        } catch (e: Exception) {
+                            // No vibrator or not allowed: nothing to do.
+                        }
+                    }
+                }
                 val keepAwake = state.transferring || state.phase == NearbyManager.Phase.CONNECTED
                 LaunchedEffect(keepAwake) {
                     if (keepAwake) {
