@@ -175,4 +175,12 @@
     <string name="settings_device_name">Telefon adı</string>
     <string name="settings_name_save">Kaydet</string>
     <string name="settings_device_note">Diğer telefonların sizi bulurken gördüğü ad. Telefon modelini kullanmak için boş bırakın.</string>
+    <string name="text_send">Metin veya bağlantı gönder</string>
+    <string name="text_send_title">Metin veya bağlantı gönder</string>
+    <string name="text_send_btn">Gönder</string>
+    <string name="text_hint">Bir metin veya bağlantı yazın ya da yapıştırın</string>
+    <string name="text_received_title">Metin alındı</string>
+    <string name="text_copy">Kopyala</string>
+    <string name="text_close">Kapat</string>
+    <string name="text_copied">Kopyalandı</string>
 </resources>

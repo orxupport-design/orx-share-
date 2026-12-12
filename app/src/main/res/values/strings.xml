@@ -179,4 +179,12 @@
     <string name="settings_device_name">Phone name</string>
     <string name="settings_name_save">Save</string>
     <string name="settings_device_note">The name other phones see when they find you. Leave it empty to use the phone model.</string>
+    <string name="text_send">Send text or link</string>
+    <string name="text_send_title">Send text or link</string>
+    <string name="text_send_btn">Send</string>
+    <string name="text_hint">Type or paste text or a link</string>
+    <string name="text_received_title">Text received</string>
+    <string name="text_copy">Copy</string>
+    <string name="text_close">Close</string>
+    <string name="text_copied">Copied</string>
 </resources>

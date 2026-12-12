@@ -115,12 +115,16 @@ fun HomeScreen(
     onTheme: (String) -> Unit,
     onPcActivity: () -> Unit,
     onShowGuide: () -> Unit,
+    onSendText: (String) -> Unit,
+    onDismissText: () -> Unit,
 ) {
     val idle = state.phase == NearbyManager.Phase.IDLE
     val gradient = Brush.linearGradient(listOf(OrxCyan, OrxViolet))
     var showVt by remember { mutableStateOf(false) }
     var showPicker by remember { mutableStateOf(false) }
     var showPc by remember { mutableStateOf(false) }
+    var showTextDialog by remember { mutableStateOf(false) }
+    var textDraft by remember { mutableStateOf("") }
     var section by rememberSaveable { mutableIntStateOf(0) } // 0 home, 1 received apps, 2 computer, 3 settings
 
     Column(
@@ -332,6 +336,15 @@ fun HomeScreen(
 
             Spacer(Modifier.height(20.dp))
             StatusBlock(state)
+
+            if (state.phase == NearbyManager.Phase.CONNECTED) {
+                Spacer(Modifier.height(12.dp))
+                androidx.compose.material3.OutlinedButton(
+                    onClick = { textDraft = ""; showTextDialog = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                ) { Text(stringResource(R.string.text_send)) }
+            }
 
             if (state.phase == NearbyManager.Phase.DISCOVERING) {
                 Spacer(Modifier.height(16.dp))
@@ -583,6 +596,54 @@ fun HomeScreen(
             )
         }
     }
+    }
+
+    if (showTextDialog) {
+        AlertDialog(
+            onDismissRequest = { showTextDialog = false },
+            title = { Text(stringResource(R.string.text_send_title)) },
+            text = {
+                androidx.compose.material3.OutlinedTextField(
+                    value = textDraft,
+                    onValueChange = { textDraft = it.take(8000) },
+                    placeholder = { Text(stringResource(R.string.text_hint)) },
+                    minLines = 3,
+                    maxLines = 6,
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = textDraft.isNotBlank(),
+                    onClick = { onSendText(textDraft); showTextDialog = false },
+                ) { Text(stringResource(R.string.text_send_btn)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showTextDialog = false }) { Text(stringResource(R.string.text_close)) }
+            },
+        )
+    }
+    state.receivedText?.let { received ->
+        val ctxT = LocalContext.current
+        AlertDialog(
+            onDismissRequest = onDismissText,
+            title = { Text(stringResource(R.string.text_received_title)) },
+            text = {
+                androidx.compose.foundation.text.selection.SelectionContainer {
+                    Text(received, modifier = Modifier.verticalScroll(rememberScrollState()))
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val cm = ctxT.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("tABADL", received))
+                    android.widget.Toast.makeText(ctxT, ctxT.getString(R.string.text_copied), android.widget.Toast.LENGTH_SHORT).show()
+                    onDismissText()
+                }) { Text(stringResource(R.string.text_copy)) }
+            },
+            dismissButton = {
+                TextButton(onClick = onDismissText) { Text(stringResource(R.string.text_close)) }
+            },
+        )
     }
 
     if (showPc) {

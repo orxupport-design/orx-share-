@@ -175,4 +175,12 @@
     <string name="settings_device_name">Nom du téléphone</string>
     <string name="settings_name_save">Enregistrer</string>
     <string name="settings_device_note">Le nom que les autres téléphones voient en vous trouvant. Laissez vide pour utiliser le modèle du téléphone.</string>
+    <string name="text_send">Envoyer un texte ou un lien</string>
+    <string name="text_send_title">Envoyer un texte ou un lien</string>
+    <string name="text_send_btn">Envoyer</string>
+    <string name="text_hint">Saisissez ou collez un texte ou un lien</string>
+    <string name="text_received_title">Texte reçu</string>
+    <string name="text_copy">Copier</string>
+    <string name="text_close">Fermer</string>
+    <string name="text_copied">Copié</string>
 </resources>

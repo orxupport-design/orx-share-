@@ -67,6 +67,8 @@ class NearbyManager(context: Context) {
         val etaSec: Long = -1,
         /** Increases every time the transfer history changes. */
         val historyTick: Int = 0,
+        /** A text or link sent to us by the other phone, waiting to be shown. */
+        val receivedText: String? = null,
     )
 
     private val appContext = context.applicationContext
@@ -169,6 +171,18 @@ class NearbyManager(context: Context) {
 
     // ---------- Sending ----------
 
+    /** Sends a short text or link to the connected phone (up to about 8000 characters). */
+    fun sendText(text: String) {
+        val target = connectedId ?: return
+        val msg = text.trim().take(8000)
+        if (msg.isEmpty()) return
+        client.sendPayload(target, Payload.fromBytes("TEXT:$msg".toByteArray(Charsets.UTF_8)))
+    }
+
+    fun clearReceivedText() {
+        _state.update { it.copy(receivedText = null) }
+    }
+
     fun sendFiles(items: List<SendItem>) {
         val target = connectedId ?: return
         progressMap.clear()
@@ -267,6 +281,11 @@ class NearbyManager(context: Context) {
             when (payload.type) {
                 Payload.Type.BYTES -> {
                     val text = payload.asBytes()?.toString(Charsets.UTF_8) ?: return
+                    if (text.startsWith("TEXT:")) {
+                        val msg = text.removePrefix("TEXT:")
+                        _state.update { it.copy(receivedText = msg) }
+                        return
+                    }
                     if (text.startsWith("FILE:")) {
                         val parts = text.split(":", limit = 3)
                         if (parts.size == 3) parts[1].toLongOrNull()?.let { incomingNames[it] = parts[2] }

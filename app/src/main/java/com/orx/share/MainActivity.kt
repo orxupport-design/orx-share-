@@ -265,6 +265,8 @@ class MainActivity : ComponentActivity() {
                         recreate() // reopen the screen so every text uses the new language
                     },
                     onShowGuide = { showGuide = true },
+                    onSendText = { nearby.sendText(it) },
+                    onDismissText = { nearby.clearReceivedText() },
                     onPcActivity = { historyClearTick += 1; storage = StorageInfo.read(); deleteTick += 1 },
                     themeMode = themeMode,
                     onTheme = { mode ->

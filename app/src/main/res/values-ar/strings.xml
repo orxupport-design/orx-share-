@@ -179,4 +179,12 @@
     <string name="settings_device_name">اسم الهاتف</string>
     <string name="settings_name_save">حفظ</string>
     <string name="settings_device_note">الاسم الذي تراه الهواتف الأخرى عند العثور عليك. اتركه فارغاً لاستخدام طراز الهاتف.</string>
+    <string name="text_send">إرسال نص أو رابط</string>
+    <string name="text_send_title">إرسال نص أو رابط</string>
+    <string name="text_send_btn">إرسال</string>
+    <string name="text_hint">اكتب أو الصق نصاً أو رابطاً</string>
+    <string name="text_received_title">وصلك نص</string>
+    <string name="text_copy">نسخ</string>
+    <string name="text_close">إغلاق</string>
+    <string name="text_copied">تم النسخ</string>
 </resources>
