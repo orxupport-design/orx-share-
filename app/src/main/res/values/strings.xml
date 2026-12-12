@@ -216,4 +216,6 @@
     <string name="browser_menu_share">Share link</string>
     <string name="browser_menu_clear">Clear browsing data</string>
     <string name="browser_cleared">Browsing data cleared</string>
+    <string name="home_send_sub">Send files or apps to a nearby phone</string>
+    <string name="home_receive_sub">Receive files or apps from a nearby phone</string>
 </resources>

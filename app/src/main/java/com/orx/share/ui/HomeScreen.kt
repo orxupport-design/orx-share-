@@ -30,6 +30,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.Close
@@ -130,6 +131,9 @@ fun HomeScreen(
     var showPicker by remember { mutableStateOf(false) }
     var showPc by remember { mutableStateOf(false) }
     var showTextDialog by remember { mutableStateOf(false) }
+    var homeView by rememberSaveable { mutableIntStateOf(0) } // 0 = Send / Receive cards, 1 = choose what to send
+    androidx.compose.runtime.LaunchedEffect(idle) { if (idle) homeView = 0 }
+    val main = idle && homeView == 0
     var textDraft by remember { mutableStateOf("") }
     var section by rememberSaveable { mutableIntStateOf(0) } // 0 home, 1 received apps, 2 computer, 3 browser, 4 settings
 
@@ -148,39 +152,62 @@ fun HomeScreen(
                 .padding(horizontal = 20.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            OrxLogo(size = 110.dp)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.app_name),
-                style = TextStyle(
-                    brush = gradient,
-                    fontSize = 34.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 1.sp,
-                ),
-            )
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.size(width = 36.dp, height = 2.dp).background(OrxCyan.copy(alpha = 0.7f)))
-                Text(
-                    text = stringResource(R.string.app_name_alt),
-                    color = OrxCyan,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Medium,
+            if (main) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    OrxLogo(size = 58.dp)
+                    Column {
+                        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = stringResource(R.string.app_name),
+                                style = TextStyle(brush = gradient, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp),
+                            )
+                            Text(
+                                text = stringResource(R.string.app_name_alt),
+                                color = OrxCyan,
+                                fontSize = 16.sp,
+                                modifier = Modifier.padding(bottom = 4.dp),
+                            )
+                        }
+                        Text(text = stringResource(R.string.tagline), color = OrxMuted, fontSize = 12.sp)
+                    }
+                }
+                Spacer(Modifier.height(22.dp))
+                ActionCard(
+                    title = stringResource(R.string.btn_send),
+                    subtitle = stringResource(R.string.home_send_sub),
+                    icon = Icons.Rounded.Upload,
+                    tint = OrxViolet,
+                    onClick = { homeView = 1 },
                 )
-                Box(Modifier.size(width = 36.dp, height = 2.dp).background(OrxCyan.copy(alpha = 0.7f)))
+                Spacer(Modifier.height(12.dp))
+                ActionCard(
+                    title = stringResource(R.string.btn_receive),
+                    subtitle = stringResource(R.string.home_receive_sub),
+                    icon = Icons.Rounded.Download,
+                    tint = OrxCyan,
+                    onClick = onReceive,
+                )
+                Spacer(Modifier.height(18.dp))
+                if (state.failed || state.done) {
+                    StatusBlock(state, onRetry = onStop)
+                    Spacer(Modifier.height(16.dp))
+                }
+                StorageCard(storage)
+            } else if (idle) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { homeView = 0 }) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = OrxText)
+                    }
+                    Text(stringResource(R.string.btn_send), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                }
             }
-            Text(
-                text = stringResource(R.string.tagline),
-                color = OrxMuted,
-                fontSize = 14.sp,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(10.dp))
-            OrnamentDivider()
 
-            Spacer(Modifier.height(24.dp))
-            StorageCard(storage)
-
+            if (!main) {
+            if (idle) {
             Spacer(Modifier.height(16.dp))
             TabSwitch(tab = tab, onTab = onTab, enabled = idle)
 
@@ -302,6 +329,8 @@ fun HomeScreen(
                 }
             }
 
+            }
+
             Spacer(Modifier.height(12.dp))
             if (idle) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -331,23 +360,6 @@ fun HomeScreen(
                         Spacer(Modifier.size(8.dp))
                         Text(stringResource(R.string.btn_send))
                     }
-                    Button(
-                        onClick = onReceive,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(52.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(Brush.horizontalGradient(listOf(Color(0xFFE3A72F), Color(0xFFB47A0C)))),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.Transparent,
-                            contentColor = Color.White,
-                        ),
-                    ) {
-                        Icon(Icons.Rounded.Download, null)
-                        Spacer(Modifier.size(8.dp))
-                        Text(stringResource(R.string.btn_receive))
-                    }
                 }
             } else {
                 OutlinedButton(
@@ -361,8 +373,12 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(Modifier.height(20.dp))
-            StatusBlock(state, onRetry = onStop)
+            }
+
+            if (!main) {
+                Spacer(Modifier.height(20.dp))
+                StatusBlock(state, onRetry = onStop)
+            }
 
             if (state.phase == NearbyManager.Phase.CONNECTED) {
                 Spacer(Modifier.height(12.dp))
@@ -404,7 +420,7 @@ fun HomeScreen(
                 }
             }
 
-            state.savedDir?.let {
+            state.savedDir?.takeIf { !main }?.let {
                 Spacer(Modifier.height(12.dp))
                 Text(
                     stringResource(R.string.received_in, it),
@@ -414,7 +430,7 @@ fun HomeScreen(
                 )
             }
 
-            if (history.isNotEmpty()) {
+            if (main && history.isNotEmpty()) {
                 val ctx = LocalContext.current
                 Spacer(Modifier.height(20.dp))
                 Row(
@@ -730,6 +746,36 @@ fun HomeScreen(
 
 /** Switch between sharing files and sharing apps. */
 @Composable
+private fun ActionCard(
+    title: String,
+    subtitle: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    tint: Color,
+    onClick: () -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .orxCard(22.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(2.dp))
+            Text(subtitle, color = OrxMuted, fontSize = 13.sp)
+        }
+        Box(
+            Modifier.size(62.dp).clip(RoundedCornerShape(18.dp)).background(tint.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, null, tint = tint, modifier = Modifier.size(32.dp))
+        }
+    }
+}
+
+@Composable
 private fun TabSwitch(tab: Int, onTab: (Int) -> Unit, enabled: Boolean) {
     Row(
         Modifier
@@ -844,6 +890,19 @@ private fun StatusBlock(state: NearbyManager.UiState, onRetry: () -> Unit = {}) 
         Modifier
     }
     Column(Modifier.fillMaxWidth().then(failedCard), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (state.transferring) {
+            Box(Modifier.size(190.dp), contentAlignment = Alignment.Center) {
+                androidx.compose.material3.CircularProgressIndicator(
+                    progress = { state.progress / 100f },
+                    modifier = Modifier.fillMaxSize(),
+                    color = OrxViolet,
+                    strokeWidth = 14.dp,
+                    trackColor = OrxViolet.copy(alpha = 0.15f),
+                )
+                Text("${state.progress}%", fontSize = 40.sp, fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.height(16.dp))
+        }
         if (state.failed) {
             Icon(Icons.Rounded.ErrorOutline, null, tint = Color(0xFFD32F2F), modifier = Modifier.size(30.dp))
             Spacer(Modifier.height(4.dp))
@@ -883,18 +942,6 @@ private fun StatusBlock(state: NearbyManager.UiState, onRetry: () -> Unit = {}) 
                 },
                 color = OrxMuted,
                 fontSize = 12.sp,
-            )
-        }
-        if (state.transferring) {
-            Spacer(Modifier.height(10.dp))
-            LinearProgressIndicator(
-                progress = { state.progress / 100f },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(10.dp)
-                    .clip(RoundedCornerShape(5.dp)),
-                color = OrxCyan,
-                trackColor = OrxSurface,
             )
         }
     }

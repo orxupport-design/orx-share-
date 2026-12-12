@@ -212,4 +212,6 @@
     <string name="browser_menu_share">Partager le lien</string>
     <string name="browser_menu_clear">Effacer les données de navigation</string>
     <string name="browser_cleared">Données de navigation effacées</string>
+    <string name="home_send_sub">Envoyer des fichiers ou des applis à un téléphone proche</string>
+    <string name="home_receive_sub">Recevoir des fichiers ou des applis d\'un téléphone proche</string>
 </resources>

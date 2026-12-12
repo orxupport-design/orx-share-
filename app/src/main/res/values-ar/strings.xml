@@ -216,4 +216,6 @@
     <string name="browser_menu_share">مشاركة الرابط</string>
     <string name="browser_menu_clear">مسح بيانات التصفح</string>
     <string name="browser_cleared">تم مسح بيانات التصفح</string>
+    <string name="home_send_sub">أرسل ملفات أو تطبيقات إلى هاتف قريب</string>
+    <string name="home_receive_sub">استقبل ملفات أو تطبيقات من هاتف قريب</string>
 </resources>
