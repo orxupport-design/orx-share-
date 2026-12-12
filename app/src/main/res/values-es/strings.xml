@@ -169,4 +169,6 @@
     <string name="settings_delete_received_confirm">¿Eliminar todos los archivos recibidos (%1$s)? Las apps recibidas no se tocan.</string>
     <string name="settings_delete_yes">Eliminar</string>
     <string name="settings_delete_no">Cancelar</string>
+    <string name="settings_share_app">Compartir tABADL con un amigo</string>
+    <string name="settings_share_app_note">Envía el instalador por Bluetooth o una app de chat, para que tu amigo instale tABADL y luego reciba tus archivos rápido.</string>
 </resources>

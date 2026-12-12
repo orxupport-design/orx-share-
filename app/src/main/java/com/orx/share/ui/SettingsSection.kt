@@ -218,8 +218,41 @@ fun SettingsContent(
             Spacer(Modifier.height(8.dp))
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(OrxSurface)) {
                 ChoiceRow(stringResource(R.string.settings_guide), selected = false, onClick = onShowGuide)
+                ChoiceRow(
+                    stringResource(R.string.settings_share_app),
+                    selected = false,
+                    onClick = {
+                        if (!shareOwnApk(ctx)) {
+                            android.widget.Toast.makeText(ctx, ctx.getString(R.string.open_failed), android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                )
             }
+            Text(
+                stringResource(R.string.settings_share_app_note),
+                color = OrxMuted,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+            )
             Spacer(Modifier.height(32.dp))
         }
     }
 }
+
+/** Sends this app's own APK through Android's normal Share sheet (Bluetooth, chat apps...), so a friend can install it first. */
+private fun shareOwnApk(ctx: android.content.Context): Boolean =
+    try {
+        val src = java.io.File(ctx.applicationInfo.sourceDir)
+        val dir = java.io.File(ctx.cacheDir, "share").also { it.mkdirs() }
+        val out = java.io.File(dir, "tABADL.apk")
+        src.copyTo(out, overwrite = true)
+        val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", out)
+        val send = android.content.Intent(android.content.Intent.ACTION_SEND)
+            .setType("application/vnd.android.package-archive")
+            .putExtra(android.content.Intent.EXTRA_STREAM, uri)
+            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        ctx.startActivity(android.content.Intent.createChooser(send, null))
+        true
+    } catch (e: Exception) {
+        false
+    }

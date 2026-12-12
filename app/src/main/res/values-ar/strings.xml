@@ -173,4 +173,6 @@
     <string name="settings_delete_received_confirm">حذف كل الملفات المستلمة (%1$s)؟ التطبيقات المستلمة لن تتأثر.</string>
     <string name="settings_delete_yes">حذف</string>
     <string name="settings_delete_no">إلغاء</string>
+    <string name="settings_share_app">شارك تبادل مع صديق</string>
+    <string name="settings_share_app_note">يرسل ملف التثبيت عبر البلوتوث أو تطبيق محادثة، ليثبّت صديقك تبادل ثم يستقبل منك الملفات بسرعة.</string>
 </resources>

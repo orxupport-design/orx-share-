@@ -169,4 +169,6 @@
     <string name="settings_delete_received_confirm">Alınan tüm dosyalar silinsin mi (%1$s)? Alınan uygulamalara dokunulmaz.</string>
     <string name="settings_delete_yes">Sil</string>
     <string name="settings_delete_no">İptal</string>
+    <string name="settings_share_app">tABADL\'ı bir arkadaşla paylaş</string>
+    <string name="settings_share_app_note">Yükleyiciyi Bluetooth veya sohbet uygulaması ile gönderir; arkadaşınız tABADL\'ı kurup dosyalarınızı hızlıca alabilir.</string>
 </resources>

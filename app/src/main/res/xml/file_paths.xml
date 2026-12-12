@@ -2,4 +2,5 @@
 <paths>
     <external-files-path name="received" path="Received/" />
     <files-path name="received_internal" path="Received/" />
+    <cache-path name="share" path="share/" />
 </paths>
