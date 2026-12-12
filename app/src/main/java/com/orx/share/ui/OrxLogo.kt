@@ -25,7 +25,7 @@ fun OrxLogo(size: Dp = 96.dp, modifier: Modifier = Modifier) {
     )
 }
 
-/** The Jisr Web logo: the same logo with a small gold shield (ad blocking) in the corner. */
+/** The Jisr Web logo: the same logo with a small green shield (ad blocking) in the corner. */
 @Composable
 fun WebLogo(size: Dp = 40.dp, modifier: Modifier = Modifier) {
     Box(modifier.size(size), contentAlignment = Alignment.BottomEnd) {
@@ -37,7 +37,7 @@ fun WebLogo(size: Dp = 40.dp, modifier: Modifier = Modifier) {
         Icon(
             Icons.Rounded.Shield,
             contentDescription = null,
-            tint = Color(0xFFEBB955),
+            tint = Color(0xFF22C55E),
             modifier = Modifier.size(size * 0.36f),
         )
     }

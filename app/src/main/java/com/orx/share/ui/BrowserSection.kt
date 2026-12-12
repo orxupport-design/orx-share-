@@ -308,7 +308,7 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 4.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(if (adOn) androidx.compose.ui.graphics.Color(0x240E8C72) else androidx.compose.ui.graphics.Color(0x14808080))
+                .background(if (adOn) androidx.compose.ui.graphics.Color(0x241769E8) else androidx.compose.ui.graphics.Color(0x14808080))
                 .clickable { adOn = !adOn; adFlag.set(adOn) }
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,

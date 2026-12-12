@@ -32,22 +32,22 @@ private class Palette(
     val cyan: Color,
 )
 
-// JISR colors: deep night blue-green, emerald, and gold. (The names Cyan / Violet are old: Cyan is now the
-// gold accent and Violet the emerald main color.)
+// JISR colors: deep navy, bright blue and green, taken from the logo. (The names Cyan / Violet are old:
+// Cyan is now the green accent and Violet the blue main color.)
 private val DarkPalette = Palette(
-    bg = Color(0xFF071824),
-    surface = Color(0xFF0F2B38),
-    text = Color(0xFFF3EEDF),
-    muted = Color(0xFF93AAB0),
-    cyan = Color(0xFFEBB955),
+    bg = Color(0xFF050B2A),
+    surface = Color(0xFF0E1A45),
+    text = Color(0xFFEEF3FF),
+    muted = Color(0xFF9AA8D0),
+    cyan = Color(0xFF3DE04C),
 )
 
 private val LightPalette = Palette(
-    bg = Color(0xFFF3FAF6),
+    bg = Color(0xFFF3F7FF),
     surface = Color(0xFFFFFFFF),
-    text = Color(0xFF12262E),
-    muted = Color(0xFF5C6F73),
-    cyan = Color(0xFF9A6A12), // a darker gold, so it is readable on the ivory background
+    text = Color(0xFF0A1330),
+    muted = Color(0xFF5A6788),
+    cyan = Color(0xFF16A34A), // a deeper green, so it is readable on white
 )
 
 /** The colors of the current theme. Reading them inside a composable makes it update when the theme changes. */
@@ -58,7 +58,7 @@ val OrxSurface: Color get() = current.surface
 val OrxText: Color get() = current.text
 val OrxMuted: Color get() = current.muted
 val OrxCyan: Color get() = current.cyan
-val OrxViolet = Color(0xFF0E8C72)
+val OrxViolet = Color(0xFF1769E8)
 
 private val DarkScheme = darkColorScheme(
     primary = OrxViolet,
@@ -66,7 +66,7 @@ private val DarkScheme = darkColorScheme(
     background = DarkPalette.bg,
     surface = DarkPalette.surface,
     onPrimary = Color.White,
-    onSecondary = Color(0xFF2B1D00),
+    onSecondary = Color(0xFF052E10),
     onBackground = DarkPalette.text,
     onSurface = DarkPalette.text,
 )
@@ -111,9 +111,9 @@ fun OrxTheme(mode: String = "system", content: @Composable () -> Unit) {
 /** A soft page background: mint at the top corner fading to a warm cream, like the design sheet. */
 fun Modifier.orxBackdrop(): Modifier = this.background(
     if (current === LightPalette) {
-        Brush.verticalGradient(listOf(Color(0xFFE6F6EF), Color(0xFFF6FBF8), Color(0xFFFBF5E6)))
+        Brush.verticalGradient(listOf(Color(0xFFE3EEFF), Color(0xFFF6F9FF), Color(0xFFEAF9EE)))
     } else {
-        Brush.verticalGradient(listOf(Color(0xFF0B2530), Color(0xFF071824)))
+        Brush.verticalGradient(listOf(Color(0xFF0A1740), Color(0xFF050B2A)))
     }
 )
 
@@ -121,7 +121,7 @@ fun Modifier.orxBackdrop(): Modifier = this.background(
 fun Modifier.orxCard(radius: Dp = 16.dp): Modifier {
     val shape = RoundedCornerShape(radius)
     return this
-        .shadow(6.dp, shape, clip = false, ambientColor = Color(0x330E8C72), spotColor = Color(0x330E8C72))
+        .shadow(6.dp, shape, clip = false, ambientColor = Color(0x331769E8), spotColor = Color(0x331769E8))
         .clip(shape)
         .background(OrxSurface)
 }

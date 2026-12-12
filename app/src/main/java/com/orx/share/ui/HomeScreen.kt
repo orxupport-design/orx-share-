@@ -343,9 +343,9 @@ fun HomeScreen(
                             .clip(RoundedCornerShape(16.dp))
                             .background(
                                 if (selectedCount > 0) {
-                                    Brush.horizontalGradient(listOf(Color(0xFF14A98A), Color(0xFF0B7A62)))
+                                    Brush.horizontalGradient(listOf(Color(0xFF2F80FF), Color(0xFF0A3FD8)))
                                 } else {
-                                    Brush.horizontalGradient(listOf(Color(0x260E8C72), Color(0x260E8C72)))
+                                    Brush.horizontalGradient(listOf(Color(0x261769E8), Color(0x261769E8)))
                                 }
                             ),
                         shape = RoundedCornerShape(16.dp),
@@ -827,7 +827,7 @@ private fun StorageCard(storage: StorageInfo) {
             Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFFD9F3EA), Color(0xFFBFE3F3)))),
+                .background(Brush.linearGradient(listOf(Color(0xFFDCEBFF), Color(0xFFD3F6DC)))),
             contentAlignment = Alignment.Center,
         ) {
             Icon(Icons.Rounded.Storage, null, tint = OrxViolet, modifier = Modifier.size(30.dp))
