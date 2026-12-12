@@ -212,4 +212,8 @@
     <string name="browser_tab_favorites">Favorites</string>
     <string name="browser_favorites_empty">No favorites yet. Tap the star next to the address to save a page.</string>
     <string name="btn_retry">Try again</string>
+    <string name="browser_menu_desktop">Desktop site</string>
+    <string name="browser_menu_share">Share link</string>
+    <string name="browser_menu_clear">Clear browsing data</string>
+    <string name="browser_cleared">Browsing data cleared</string>
 </resources>

@@ -212,4 +212,8 @@
     <string name="browser_tab_favorites">المفضلة</string>
     <string name="browser_favorites_empty">لا توجد مفضلة بعد. اضغط على النجمة بجانب العنوان لحفظ صفحة.</string>
     <string name="btn_retry">إعادة المحاولة</string>
+    <string name="browser_menu_desktop">نسخة الكمبيوتر من الموقع</string>
+    <string name="browser_menu_share">مشاركة الرابط</string>
+    <string name="browser_menu_clear">مسح بيانات التصفح</string>
+    <string name="browser_cleared">تم مسح بيانات التصفح</string>
 </resources>

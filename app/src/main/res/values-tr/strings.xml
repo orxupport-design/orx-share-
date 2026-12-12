@@ -208,4 +208,8 @@
     <string name="browser_tab_favorites">Favoriler</string>
     <string name="browser_favorites_empty">Henüz favori yok. Bir sayfayı kaydetmek için adresin yanındaki yıldıza dokunun.</string>
     <string name="btn_retry">Tekrar dene</string>
+    <string name="browser_menu_desktop">Masaüstü sitesi</string>
+    <string name="browser_menu_share">Bağlantıyı paylaş</string>
+    <string name="browser_menu_clear">Gezinme verilerini temizle</string>
+    <string name="browser_cleared">Gezinme verileri temizlendi</string>
 </resources>

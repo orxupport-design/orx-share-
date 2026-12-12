@@ -8,12 +8,14 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
+import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,11 +35,14 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarBorder
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -75,6 +80,9 @@ import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 
 private var lastUrl: String = ""
+
+private const val DESKTOP_UA =
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 
 /** The in-app browser: ad blocking plus downloads that can continue after a lost connection. */
 @SuppressLint("SetJavaScriptEnabled")
@@ -144,6 +152,9 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
     var blocked by remember { mutableIntStateOf(0) }
     var adOn by remember { mutableStateOf(true) }
     var favs by remember { mutableStateOf(Favorites.load(ctx)) }
+    var menuOpen by remember { mutableStateOf(false) }
+    var desktop by remember { mutableStateOf(false) }
+    val defaultUa = remember { WebSettings.getDefaultUserAgent(ctx) }
     val adFlag = remember { AtomicBoolean(true) }
 
     val web = remember {
@@ -249,6 +260,47 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
             val isFav = favs.any { it.url == urlText }
             IconButton(onClick = { favs = Favorites.toggle(ctx, urlText, web.title ?: "") }) {
                 Icon(if (isFav) Icons.Rounded.Star else Icons.Rounded.StarBorder, null, tint = if (isFav) OrxCyan else OrxMuted)
+            }
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(Icons.Rounded.MoreVert, null, tint = OrxText)
+                }
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    DropdownMenuItem(
+                        text = { Text((if (desktop) "✓  " else "") + stringResource(R.string.browser_menu_desktop)) },
+                        onClick = {
+                            menuOpen = false
+                            desktop = !desktop
+                            web.settings.userAgentString = if (desktop) DESKTOP_UA else defaultUa
+                            web.settings.useWideViewPort = desktop
+                            web.settings.loadWithOverviewMode = desktop
+                            web.reload()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.browser_menu_share)) },
+                        onClick = {
+                            menuOpen = false
+                            val send = android.content.Intent(android.content.Intent.ACTION_SEND)
+                                .setType("text/plain")
+                                .putExtra(android.content.Intent.EXTRA_TEXT, urlText)
+                            ctx.startActivity(android.content.Intent.createChooser(send, null))
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.browser_menu_clear)) },
+                        onClick = {
+                            menuOpen = false
+                            web.clearCache(true)
+                            web.clearHistory()
+                            CookieManager.getInstance().removeAllCookies(null)
+                            WebStorage.getInstance().deleteAllData()
+                            canBack = false
+                            canForward = false
+                            Toast.makeText(ctx, ctx.getString(R.string.browser_cleared), Toast.LENGTH_SHORT).show()
+                        },
+                    )
+                }
             }
         }
         Row(

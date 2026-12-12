@@ -208,4 +208,8 @@
     <string name="browser_tab_favorites">Favoritos</string>
     <string name="browser_favorites_empty">Aún no hay favoritos. Pulsa la estrella junto a la dirección para guardar una página.</string>
     <string name="btn_retry">Reintentar</string>
+    <string name="browser_menu_desktop">Sitio de escritorio</string>
+    <string name="browser_menu_share">Compartir enlace</string>
+    <string name="browser_menu_clear">Borrar datos de navegación</string>
+    <string name="browser_cleared">Datos de navegación borrados</string>
 </resources>

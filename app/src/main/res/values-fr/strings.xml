@@ -208,4 +208,8 @@
     <string name="browser_tab_favorites">Favoris</string>
     <string name="browser_favorites_empty">Aucun favori. Appuyez sur l\'étoile à côté de l\'adresse pour enregistrer une page.</string>
     <string name="btn_retry">Réessayer</string>
+    <string name="browser_menu_desktop">Site pour ordinateur</string>
+    <string name="browser_menu_share">Partager le lien</string>
+    <string name="browser_menu_clear">Effacer les données de navigation</string>
+    <string name="browser_cleared">Données de navigation effacées</string>
 </resources>
