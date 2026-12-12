@@ -205,4 +205,7 @@
     <string name="err_hint_perm">Ayarlardan bu uygulamaya Yakındaki cihazlar ve Konum izinlerini verin, sonra tekrar deneyin.</string>
     <string name="err_hint_lost">Diğer telefonla bağlantı koptu. Telefonları yaklaştırıp tekrar deneyin.</string>
     <string name="err_hint_rejected">Diğer telefon bağlantıyı reddetti. Eşleştirme kodunun aynı olduğunu kontrol edip tekrar deneyin.</string>
+    <string name="browser_tab_favorites">Favoriler</string>
+    <string name="browser_favorites_empty">Henüz favori yok. Bir sayfayı kaydetmek için adresin yanındaki yıldıza dokunun.</string>
+    <string name="btn_retry">Tekrar dene</string>
 </resources>

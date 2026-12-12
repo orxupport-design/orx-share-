@@ -209,4 +209,7 @@
     <string name="err_hint_perm">اسمح لهذا التطبيق بإذني الأجهزة القريبة والموقع من إعدادات الهاتف ثم أعد المحاولة.</string>
     <string name="err_hint_lost">انقطع الاتصال بالهاتف الآخر. قرّب الهاتفين من بعض وأعد المحاولة.</string>
     <string name="err_hint_rejected">رفض الهاتف الآخر الاتصال. تأكد أن رمز الاقتران متطابق وأعد المحاولة.</string>
+    <string name="browser_tab_favorites">المفضلة</string>
+    <string name="browser_favorites_empty">لا توجد مفضلة بعد. اضغط على النجمة بجانب العنوان لحفظ صفحة.</string>
+    <string name="btn_retry">إعادة المحاولة</string>
 </resources>

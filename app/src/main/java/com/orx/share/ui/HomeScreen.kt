@@ -34,7 +34,10 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Computer
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.PhoneAndroid
@@ -359,7 +362,7 @@ fun HomeScreen(
             }
 
             Spacer(Modifier.height(20.dp))
-            StatusBlock(state)
+            StatusBlock(state, onRetry = onStop)
 
             if (state.phase == NearbyManager.Phase.CONNECTED) {
                 Spacer(Modifier.height(12.dp))
@@ -773,6 +776,17 @@ private fun StorageCard(storage: StorageInfo) {
             .orxCard(20.dp)
             .padding(18.dp)
     ) {
+      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Box(
+            Modifier
+                .size(52.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(Brush.linearGradient(listOf(Color(0xFFD9F3EA), Color(0xFFBFE3F3)))),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Rounded.Storage, null, tint = OrxViolet, modifier = Modifier.size(30.dp))
+        }
+        Column {
         Text(stringResource(R.string.storage_title), color = OrxMuted, fontSize = 13.sp)
         Spacer(Modifier.height(6.dp))
         Row(verticalAlignment = Alignment.Bottom) {
@@ -789,6 +803,8 @@ private fun StorageCard(storage: StorageInfo) {
                 modifier = Modifier.padding(bottom = 3.dp),
             )
         }
+        }
+      }
         Spacer(Modifier.height(12.dp))
         LinearProgressIndicator(
             progress = { storage.usedFraction },
@@ -809,7 +825,7 @@ private fun StorageCard(storage: StorageInfo) {
 }
 
 @Composable
-private fun StatusBlock(state: NearbyManager.UiState) {
+private fun StatusBlock(state: NearbyManager.UiState, onRetry: () -> Unit = {}) {
     val text = when {
         state.failed -> stringResource(R.string.status_failed)
         state.done -> stringResource(R.string.status_done)
@@ -842,6 +858,13 @@ private fun StatusBlock(state: NearbyManager.UiState) {
                 "ENDPOINT_IO_ERROR" in it || "NOT_CONNECTED" in it || "ENDPOINT_UNKNOWN" in it -> R.string.err_hint_lost
                 "REJECTED" in it -> R.string.err_hint_rejected
                 else -> null
+            }
+            if (state.failed) {
+                androidx.compose.material3.TextButton(onClick = onRetry) {
+                    Icon(Icons.Rounded.Refresh, null, tint = Color(0xFFB3261E), modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text(stringResource(R.string.btn_retry), color = Color(0xFFB3261E))
+                }
             }
             if (hint != null) {
                 Spacer(Modifier.height(8.dp))
@@ -887,13 +910,7 @@ private fun OrnamentDivider() {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(Modifier.weight(1f).height(1.dp).background(OrxMuted.copy(alpha = 0.35f)))
-        androidx.compose.foundation.Canvas(Modifier.size(14.dp)) {
-            val s = size.minDimension * 0.62f
-            val topLeft = androidx.compose.ui.geometry.Offset((size.width - s) / 2, (size.height - s) / 2)
-            val sq = androidx.compose.ui.geometry.Size(s, s)
-            drawRect(OrxCyan, topLeft, sq)
-            rotate(45f) { drawRect(OrxCyan, topLeft, sq) }
-        }
+        Icon(Icons.Rounded.Bolt, null, tint = OrxCyan, modifier = Modifier.size(18.dp))
         Box(Modifier.weight(1f).height(1.dp).background(OrxMuted.copy(alpha = 0.35f)))
     }
 }

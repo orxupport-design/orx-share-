@@ -36,6 +36,8 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -66,6 +68,7 @@ import com.orx.share.AdBlock
 import com.orx.share.DlStatus
 import com.orx.share.DownloadItem
 import com.orx.share.Downloads
+import com.orx.share.Favorites
 import com.orx.share.R
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -80,7 +83,7 @@ fun BrowserSection() {
     val ctx = LocalContext.current
     remember { Downloads.init(ctx) }
     val downloads by Downloads.items.collectAsStateWithLifecycle()
-    var tab by rememberSaveable { mutableIntStateOf(0) } // 0 web, 1 downloads
+    var tab by rememberSaveable { mutableIntStateOf(0) } // 0 web, 1 downloads, 2 favorites
     val activeCount = downloads.count { it.status != DlStatus.DONE }
 
     Column(Modifier.fillMaxSize()) {
@@ -102,11 +105,14 @@ fun BrowserSection() {
             TabChip(Icons.Rounded.Public, stringResource(R.string.browser_tab_web), tab == 0) { tab = 0 }
             val dl = stringResource(R.string.browser_tab_downloads)
             TabChip(Icons.Rounded.Download, if (activeCount > 0) "$dl ($activeCount)" else dl, tab == 1) { tab = 1 }
+            TabChip(Icons.Rounded.Star, stringResource(R.string.browser_tab_favorites), tab == 2) { tab = 2 }
         }
         if (tab == 0) {
             WebPane(onDownloadStarted = { tab = 1 })
-        } else {
+        } else if (tab == 1) {
             DownloadsPane(downloads)
+        } else {
+            FavoritesPane(onOpen = { url -> lastUrl = url; tab = 0 })
         }
     }
 }
@@ -137,6 +143,7 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
     var canForward by remember { mutableStateOf(false) }
     var blocked by remember { mutableIntStateOf(0) }
     var adOn by remember { mutableStateOf(true) }
+    var favs by remember { mutableStateOf(Favorites.load(ctx)) }
     val adFlag = remember { AtomicBoolean(true) }
 
     val web = remember {
@@ -239,6 +246,10 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
                 keyboardActions = KeyboardActions(onGo = { go() }),
             )
+            val isFav = favs.any { it.url == urlText }
+            IconButton(onClick = { favs = Favorites.toggle(ctx, urlText, web.title ?: "") }) {
+                Icon(if (isFav) Icons.Rounded.Star else Icons.Rounded.StarBorder, null, tint = if (isFav) OrxCyan else OrxMuted)
+            }
         }
         Row(
             Modifier
@@ -269,6 +280,41 @@ private fun WebPane(onDownloadStarted: () -> Unit) {
             Spacer(Modifier.height(3.dp))
         }
         AndroidView(factory = { web }, modifier = Modifier.weight(1f).fillMaxWidth())
+    }
+}
+
+@Composable
+private fun FavoritesPane(onOpen: (String) -> Unit) {
+    val ctx = LocalContext.current
+    var items by remember { mutableStateOf(Favorites.load(ctx)) }
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        if (items.isEmpty()) {
+            Text(stringResource(R.string.browser_favorites_empty), color = OrxMuted)
+        }
+        items.forEach { f ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .orxCard(16.dp)
+                    .clickable { onOpen(f.url) }
+                    .padding(start = 14.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(f.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 14.sp)
+                    Text(f.url, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 11.sp, color = OrxMuted)
+                }
+                TextButton(onClick = { items = Favorites.remove(ctx, f.url) }) {
+                    Text(stringResource(R.string.settings_delete_yes))
+                }
+            }
+        }
     }
 }
 

@@ -209,4 +209,7 @@
     <string name="err_hint_perm">Allow the Nearby devices and Location permissions for this app in the phone settings, then try again.</string>
     <string name="err_hint_lost">The connection to the other phone was lost. Keep the phones close together and try again.</string>
     <string name="err_hint_rejected">The other phone declined the connection. Check the pairing code matches and try again.</string>
+    <string name="browser_tab_favorites">Favorites</string>
+    <string name="browser_favorites_empty">No favorites yet. Tap the star next to the address to save a page.</string>
+    <string name="btn_retry">Try again</string>
 </resources>

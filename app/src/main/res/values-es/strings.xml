@@ -205,4 +205,7 @@
     <string name="err_hint_perm">Permite los permisos Dispositivos cercanos y Ubicación para esta app en los ajustes y vuelve a intentarlo.</string>
     <string name="err_hint_lost">Se perdió la conexión con el otro teléfono. Acerca los teléfonos e inténtalo de nuevo.</string>
     <string name="err_hint_rejected">El otro teléfono rechazó la conexión. Comprueba que el código de emparejamiento coincide e inténtalo de nuevo.</string>
+    <string name="browser_tab_favorites">Favoritos</string>
+    <string name="browser_favorites_empty">Aún no hay favoritos. Pulsa la estrella junto a la dirección para guardar una página.</string>
+    <string name="btn_retry">Reintentar</string>
 </resources>
