@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">tABADL</string>
+    <string name="app_name">JISR</string>
     <string name="tagline">Share big files at lightning speed</string>
     <string name="storage_title">Phone storage</string>
     <string name="storage_free">%1$s free</string>
@@ -71,7 +71,7 @@
     <string name="vt_bad_key">VirusTotal: the API key was rejected</string>
 
     <!-- Installing -->
-    <string name="allow_install_then_retry">Allow tABADL to install apps, then press Install again</string>
+    <string name="allow_install_then_retry">Allow JISR to install apps, then press Install again</string>
     <string name="install_done">Installed successfully</string>
     <string name="install_failed">Install failed: %1$s</string>
     <string name="btn_scan_file">Scan an APK from this phone</string>
@@ -163,7 +163,7 @@
     <string name="onb_next">Next</string>
     <string name="onb_start">Get started</string>
     <string name="settings_guide">Show the welcome guide</string>
-    <string name="app_name_alt">تبادل</string>
+    <string name="app_name_alt">جسر</string>
     <string name="nav_home">Home</string>
     <string name="nav_apps">Received apps</string>
     <string name="nav_computer">Computer</string>
@@ -173,8 +173,8 @@
     <string name="settings_delete_received_confirm">Delete all received files (%1$s)? Received apps are not touched.</string>
     <string name="settings_delete_yes">Delete</string>
     <string name="settings_delete_no">Cancel</string>
-    <string name="settings_share_app">Share tABADL with a friend</string>
-    <string name="settings_share_app_note">Sends the installer through Bluetooth or a chat app, so your friend can install tABADL and then receive files from you quickly.</string>
+    <string name="settings_share_app">Share JISR with a friend</string>
+    <string name="settings_share_app_note">Sends the installer through Bluetooth or a chat app, so your friend can install JISR and then receive files from you quickly.</string>
     <string name="settings_device">This phone</string>
     <string name="settings_device_name">Phone name</string>
     <string name="settings_name_save">Save</string>
@@ -204,7 +204,7 @@
     <string name="dl_pause">Pause</string>
     <string name="dl_resume">Resume</string>
     <string name="dl_open">Open</string>
-    <string name="browser_title">Tabadl Web</string>
+    <string name="browser_title">Jisr Web</string>
     <string name="err_hint_radio">Turn on Bluetooth, Wi-Fi and Location on both phones (turn off Airplane mode and Hotspot), then Stop and try again.</string>
     <string name="err_hint_perm">Allow the Nearby devices and Location permissions for this app in the phone settings, then try again.</string>
     <string name="err_hint_lost">The connection to the other phone was lost. Keep the phones close together and try again.</string>

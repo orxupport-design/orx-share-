@@ -287,7 +287,7 @@ private fun shareOwnApk(ctx: android.content.Context): Boolean =
     try {
         val src = java.io.File(ctx.applicationInfo.sourceDir)
         val dir = java.io.File(ctx.cacheDir, "share").also { it.mkdirs() }
-        val out = java.io.File(dir, "tABADL.apk")
+        val out = java.io.File(dir, "JISR.apk")
         src.copyTo(out, overwrite = true)
         val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", out)
         val send = android.content.Intent(android.content.Intent.ACTION_SEND)

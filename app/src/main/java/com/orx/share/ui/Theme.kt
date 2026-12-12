@@ -32,7 +32,7 @@ private class Palette(
     val cyan: Color,
 )
 
-// tABADL colors: deep night blue-green, emerald, and gold. (The names Cyan / Violet are old: Cyan is now the
+// JISR colors: deep night blue-green, emerald, and gold. (The names Cyan / Violet are old: Cyan is now the
 // gold accent and Violet the emerald main color.)
 private val DarkPalette = Palette(
     bg = Color(0xFF071824),

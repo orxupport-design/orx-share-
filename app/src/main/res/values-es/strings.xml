@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">tABADL</string>
+    <string name="app_name">JISR</string>
     <string name="tagline">Comparte archivos grandes a toda velocidad</string>
     <string name="storage_title">Almacenamiento del teléfono</string>
     <string name="storage_free">%1$s libres</string>
@@ -67,7 +67,7 @@
     <string name="vt_error">VirusTotal: comprobación no disponible ahora</string>
     <string name="vt_bad_key">VirusTotal: la clave API fue rechazada</string>
 
-    <string name="allow_install_then_retry">Permite que tABADL instale apps y pulsa Instalar de nuevo</string>
+    <string name="allow_install_then_retry">Permite que JISR instale apps y pulsa Instalar de nuevo</string>
     <string name="install_done">Instalada correctamente</string>
     <string name="install_failed">Error de instalación: %1$s</string>
     <string name="btn_scan_file">Analizar un APK de este teléfono</string>
@@ -159,7 +159,7 @@
     <string name="onb_next">Siguiente</string>
     <string name="onb_start">Empezar</string>
     <string name="settings_guide">Mostrar la guía de bienvenida</string>
-    <string name="app_name_alt">تبادل</string>
+    <string name="app_name_alt">جسر</string>
     <string name="nav_home">Inicio</string>
     <string name="nav_apps">Apps recibidas</string>
     <string name="nav_computer">Ordenador</string>
@@ -169,8 +169,8 @@
     <string name="settings_delete_received_confirm">¿Eliminar todos los archivos recibidos (%1$s)? Las apps recibidas no se tocan.</string>
     <string name="settings_delete_yes">Eliminar</string>
     <string name="settings_delete_no">Cancelar</string>
-    <string name="settings_share_app">Compartir tABADL con un amigo</string>
-    <string name="settings_share_app_note">Envía el instalador por Bluetooth o una app de chat, para que tu amigo instale tABADL y luego reciba tus archivos rápido.</string>
+    <string name="settings_share_app">Compartir JISR con un amigo</string>
+    <string name="settings_share_app_note">Envía el instalador por Bluetooth o una app de chat, para que tu amigo instale JISR y luego reciba tus archivos rápido.</string>
     <string name="settings_device">Este teléfono</string>
     <string name="settings_device_name">Nombre del teléfono</string>
     <string name="settings_name_save">Guardar</string>
@@ -200,7 +200,7 @@
     <string name="dl_pause">Pausar</string>
     <string name="dl_resume">Reanudar</string>
     <string name="dl_open">Abrir</string>
-    <string name="browser_title">Tabadl Web</string>
+    <string name="browser_title">Jisr Web</string>
     <string name="err_hint_radio">Activa Bluetooth, Wi-Fi y Ubicación en ambos teléfonos (desactiva el modo avión y el punto de acceso), pulsa Detener y vuelve a intentarlo.</string>
     <string name="err_hint_perm">Permite los permisos Dispositivos cercanos y Ubicación para esta app en los ajustes y vuelve a intentarlo.</string>
     <string name="err_hint_lost">Se perdió la conexión con el otro teléfono. Acerca los teléfonos e inténtalo de nuevo.</string>

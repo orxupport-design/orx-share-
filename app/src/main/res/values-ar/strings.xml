@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">تبادل</string>
+    <string name="app_name">جسر</string>
     <string name="tagline">شارك الملفات الكبيرة بسرعة فائقة</string>
     <string name="storage_title">مساحة الهاتف</string>
     <string name="storage_free">%1$s متبقية</string>
@@ -71,7 +71,7 @@
     <string name="vt_bad_key">VirusTotal: مفتاح API مرفوض</string>
 
     <!-- التثبيت -->
-    <string name="allow_install_then_retry">اسمح لـ tABADL بتثبيت التطبيقات ثم اضغط تثبيت مرة أخرى</string>
+    <string name="allow_install_then_retry">اسمح لـ JISR بتثبيت التطبيقات ثم اضغط تثبيت مرة أخرى</string>
     <string name="install_done">تم التثبيت بنجاح</string>
     <string name="install_failed">فشل التثبيت: %1$s</string>
     <string name="btn_scan_file">فحص ملف APK من الهاتف</string>
@@ -163,7 +163,7 @@
     <string name="onb_next">التالي</string>
     <string name="onb_start">ابدأ</string>
     <string name="settings_guide">عرض دليل الترحيب</string>
-    <string name="app_name_alt">tABADL</string>
+    <string name="app_name_alt">JISR</string>
     <string name="nav_home">الرئيسية</string>
     <string name="nav_apps">التطبيقات المستلمة</string>
     <string name="nav_computer">الكمبيوتر</string>
@@ -173,8 +173,8 @@
     <string name="settings_delete_received_confirm">حذف كل الملفات المستلمة (%1$s)؟ التطبيقات المستلمة لن تتأثر.</string>
     <string name="settings_delete_yes">حذف</string>
     <string name="settings_delete_no">إلغاء</string>
-    <string name="settings_share_app">شارك تبادل مع صديق</string>
-    <string name="settings_share_app_note">يرسل ملف التثبيت عبر البلوتوث أو تطبيق محادثة، ليثبّت صديقك تبادل ثم يستقبل منك الملفات بسرعة.</string>
+    <string name="settings_share_app">شارك جسر مع صديق</string>
+    <string name="settings_share_app_note">يرسل ملف التثبيت عبر البلوتوث أو تطبيق محادثة، ليثبّت صديقك جسر ثم يستقبل منك الملفات بسرعة.</string>
     <string name="settings_device">هذا الهاتف</string>
     <string name="settings_device_name">اسم الهاتف</string>
     <string name="settings_name_save">حفظ</string>
@@ -204,7 +204,7 @@
     <string name="dl_pause">إيقاف مؤقت</string>
     <string name="dl_resume">استئناف</string>
     <string name="dl_open">فتح</string>
-    <string name="browser_title">تبادل ويب</string>
+    <string name="browser_title">جسر ويب</string>
     <string name="err_hint_radio">شغّل البلوتوث والواي فاي والموقع في الهاتفين (وأغلق وضع الطيران ونقطة الاتصال)، ثم اضغط إيقاف وأعد المحاولة.</string>
     <string name="err_hint_perm">اسمح لهذا التطبيق بإذني الأجهزة القريبة والموقع من إعدادات الهاتف ثم أعد المحاولة.</string>
     <string name="err_hint_lost">انقطع الاتصال بالهاتف الآخر. قرّب الهاتفين من بعض وأعد المحاولة.</string>

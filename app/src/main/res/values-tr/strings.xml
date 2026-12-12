@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">tABADL</string>
+    <string name="app_name">JISR</string>
     <string name="tagline">Büyük dosyaları şimşek hızıyla paylaşın</string>
     <string name="storage_title">Telefon depolama alanı</string>
     <string name="storage_free">%1$s boş</string>
@@ -67,7 +67,7 @@
     <string name="vt_error">VirusTotal: kontrol şu anda kullanılamıyor</string>
     <string name="vt_bad_key">VirusTotal: API anahtarı reddedildi</string>
 
-    <string name="allow_install_then_retry">tABADL\'in uygulama yüklemesine izin verin, sonra tekrar Yükle\'ye basın</string>
+    <string name="allow_install_then_retry">JISR\'in uygulama yüklemesine izin verin, sonra tekrar Yükle\'ye basın</string>
     <string name="install_done">Başarıyla yüklendi</string>
     <string name="install_failed">Yükleme başarısız: %1$s</string>
     <string name="btn_scan_file">Bu telefondaki bir APK\'yı tara</string>
@@ -159,7 +159,7 @@
     <string name="onb_next">İleri</string>
     <string name="onb_start">Başla</string>
     <string name="settings_guide">Karşılama rehberini göster</string>
-    <string name="app_name_alt">تبادل</string>
+    <string name="app_name_alt">جسر</string>
     <string name="nav_home">Ana sayfa</string>
     <string name="nav_apps">Alınan uygulamalar</string>
     <string name="nav_computer">Bilgisayar</string>
@@ -169,8 +169,8 @@
     <string name="settings_delete_received_confirm">Alınan tüm dosyalar silinsin mi (%1$s)? Alınan uygulamalara dokunulmaz.</string>
     <string name="settings_delete_yes">Sil</string>
     <string name="settings_delete_no">İptal</string>
-    <string name="settings_share_app">tABADL\'ı bir arkadaşla paylaş</string>
-    <string name="settings_share_app_note">Yükleyiciyi Bluetooth veya sohbet uygulaması ile gönderir; arkadaşınız tABADL\'ı kurup dosyalarınızı hızlıca alabilir.</string>
+    <string name="settings_share_app">JISR\'ı bir arkadaşla paylaş</string>
+    <string name="settings_share_app_note">Yükleyiciyi Bluetooth veya sohbet uygulaması ile gönderir; arkadaşınız JISR\'ı kurup dosyalarınızı hızlıca alabilir.</string>
     <string name="settings_device">Bu telefon</string>
     <string name="settings_device_name">Telefon adı</string>
     <string name="settings_name_save">Kaydet</string>
@@ -200,7 +200,7 @@
     <string name="dl_pause">Duraklat</string>
     <string name="dl_resume">Devam</string>
     <string name="dl_open">Aç</string>
-    <string name="browser_title">Tabadl Web</string>
+    <string name="browser_title">Jisr Web</string>
     <string name="err_hint_radio">İki telefonda da Bluetooth, Wi-Fi ve Konum\'u açın (uçak modu ve erişim noktasını kapatın), sonra Durdur\'a basıp tekrar deneyin.</string>
     <string name="err_hint_perm">Ayarlardan bu uygulamaya Yakındaki cihazlar ve Konum izinlerini verin, sonra tekrar deneyin.</string>
     <string name="err_hint_lost">Diğer telefonla bağlantı koptu. Telefonları yaklaştırıp tekrar deneyin.</string>

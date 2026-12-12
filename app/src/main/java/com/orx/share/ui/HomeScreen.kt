@@ -680,7 +680,7 @@ fun HomeScreen(
             confirmButton = {
                 TextButton(onClick = {
                     val cm = ctxT.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("tABADL", received))
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("JISR", received))
                     android.widget.Toast.makeText(ctxT, ctxT.getString(R.string.text_copied), android.widget.Toast.LENGTH_SHORT).show()
                     onDismissText()
                 }) { Text(stringResource(R.string.text_copy)) }
