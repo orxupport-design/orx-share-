@@ -61,3 +61,17 @@ dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("com.google.android.gms:play-services-nearby:19.3.0")
 }
+
+// The JISR logo picture is kept as text (jisr_logo.png.b64) so it can travel through the update files.
+// This step turns it back into a real PNG before every build.
+val decodeJisrLogo by tasks.registering {
+    val source = file("jisr_logo.png.b64")
+    val target = file("src/main/res/drawable-nodpi/jisr_logo.png")
+    inputs.file(source)
+    outputs.file(target)
+    doLast {
+        target.parentFile.mkdirs()
+        target.writeBytes(java.util.Base64.getMimeDecoder().decode(source.readText()))
+    }
+}
+tasks.named("preBuild") { dependsOn(decodeJisrLogo) }
