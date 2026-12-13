@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -71,7 +73,7 @@ val decodeJisrLogo by tasks.registering {
     outputs.file(target)
     doLast {
         target.parentFile.mkdirs()
-        target.writeBytes(java.util.Base64.getMimeDecoder().decode(source.readText()))
+        target.writeBytes(Base64.getMimeDecoder().decode(source.readText()))
     }
 }
 tasks.named("preBuild") { dependsOn(decodeJisrLogo) }
