@@ -80,7 +80,8 @@ class MainActivity : ComponentActivity() {
                 var deleteTick by remember { mutableIntStateOf(0) }
                 var historyClearTick by remember { mutableIntStateOf(0) }
                 var showGuide by remember { mutableStateOf(!AppSettings.onboardingDone(applicationContext)) }
-                val history = remember(state.historyTick, historyClearTick) { History.load(applicationContext) }
+                val lanState by LanSession.state.collectAsStateWithLifecycle()
+                val history = remember(state.historyTick, historyClearTick, lanState.historyTick) { History.load(applicationContext) }
                 val receivedApps = remember(state.receivedTick, deleteTick) {
                     ReceivedApps.list(applicationContext)
                 }

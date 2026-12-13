@@ -144,7 +144,9 @@ fun HomeScreen(
             .systemBarsPadding()
     ) {
     Box(Modifier.weight(1f).fillMaxWidth()) {
-        if (section == 0) {
+        if (section == 0 && homeView == 2) {
+            LanScreen(onBack = { homeView = 0 })
+        } else if (section == 0) {
         Column(
             Modifier
                 .fillMaxSize()
@@ -190,6 +192,14 @@ fun HomeScreen(
                     icon = Icons.Rounded.Download,
                     tint = OrxCyan,
                     onClick = onReceive,
+                )
+                Spacer(Modifier.height(12.dp))
+                ActionCard(
+                    title = stringResource(R.string.lan_card_title),
+                    subtitle = stringResource(R.string.lan_card_sub),
+                    icon = Icons.Rounded.Bolt,
+                    tint = OrxViolet,
+                    onClick = { homeView = 2 },
                 )
                 Spacer(Modifier.height(18.dp))
                 if (state.failed || state.done) {
